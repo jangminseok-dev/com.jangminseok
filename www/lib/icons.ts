@@ -58,6 +58,7 @@ const STACK_ICON_FULL: Record<string, string> = {
   "서울 열린데이터광장": "database",
   "네이버 지도": "naver",
   "google stt": "googlecloud",
+  "헤드리스 크롬 점검 스크립트": "googlechrome",
 };
 
 // 스택 이름의 첫 단어(소문자) → 아이콘 slug(simple-icons 또는 EXTRA_ICONS). 목록에 없으면 로고 없이 이름만 보인다.
@@ -114,6 +115,11 @@ const STACK_ICON: Record<string, string> = {
   "qwen3-embedding": "qwen",
   "multilingual-e5-small": "huggingface",
   onnx: "onnx",
+  "three.js": "threedotjs",
+  rapier: "webassembly",
+  durable: "cloudflareworkers",
+  vitest: "vitest",
+  pytest: "pytest",
 };
 
 export function stackIconSlug(name: string): string | null {

@@ -41,6 +41,6 @@ describe("groupProjects", () => {
     const contentDir = path.resolve(process.cwd(), "..", "content");
     const [team, solo] = groupProjects(loadProjects(contentDir, { slugs: PROJECT_SLUGS, bannedTerms: [] }));
     expect(team.items.map((x) => x.slug)).toEqual(["callguard", "remakeday", "localhostdaegu", "balzaguk", "jbconnect"]);
-    expect(solo.items.map((x) => x.slug)).toEqual(["redoceanmap", "portfolio", "chagocnote"]);
+    expect(solo.items.map((x) => x.slug)).toEqual(["redoceanmap", "portfolio", "chagocnote", "toycrane"]);
   });
 });

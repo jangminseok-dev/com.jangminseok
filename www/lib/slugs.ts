@@ -8,4 +8,5 @@ export const PROJECT_SLUGS: readonly string[] = [
   "balzaguk",
   "jbconnect",
   "portfolio",
+  "toycrane",
 ];

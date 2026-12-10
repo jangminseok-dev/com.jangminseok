@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#9aa1ad"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ec4899"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#181b22"/>
+  <text x="40" y="56" fill="#fff" font-size="28" font-weight="700">toycrane 전체 구조</text>
+  <text x="40" y="88" fill="#9aa1ad" font-size="17">물리는 브라우저가 계산하고, 매장 하나는 Durable Object 하나가 맡습니다</text>
+
+  <!-- 왼쪽: 브라우저 -->
+  <rect x="40" y="140" width="300" height="430" rx="20" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="60" y="172" fill="#ec4899" font-size="18" font-weight="700">브라우저 (PC, 휴대폰)</text>
+
+  <g font-size="18" text-anchor="middle">
+    <rect x="60" y="195" width="260" height="90" rx="14" fill="#0f1115" stroke="#2a2f3a" stroke-width="2"/>
+    <text x="190" y="229" fill="#fff" font-weight="700">3D 화면</text>
+    <text x="190" y="253" fill="#9aa1ad" font-size="14">TypeScript, three.js</text>
+    <text x="190" y="273" fill="#9aa1ad" font-size="14">매장 걷기, 기계, 가방, 지도</text>
+
+    <rect x="60" y="315" width="260" height="95" rx="14" fill="#ec4899"/>
+    <text x="190" y="349" fill="#1f0a14" font-weight="700">① 뽑기 물리 계산</text>
+    <text x="190" y="373" fill="#1f0a14" font-size="14">Rapier, 기기가 달라도 같은 결과</text>
+    <text x="190" y="393" fill="#1f0a14" font-size="14">그 판을 하는 사람의 브라우저에서</text>
+
+    <rect x="60" y="440" width="260" height="100" rx="14" fill="#0f1115" stroke="#2a2f3a" stroke-width="2"/>
+    <text x="190" y="474" fill="#fff" font-weight="700">구경하는 화면</text>
+    <text x="190" y="498" fill="#9aa1ad" font-size="14">중계로 받은 집게와 인형 자리를</text>
+    <text x="190" y="518" fill="#9aa1ad" font-size="14">0.5초 늦게 이어서 그립니다</text>
+  </g>
+
+  <!-- 가운데: Worker -->
+  <rect x="430" y="140" width="400" height="430" rx="20" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="450" y="172" fill="#ec4899" font-size="18" font-weight="700">Cloudflare Worker 하나 (Python)</text>
+
+  <rect x="450" y="195" width="360" height="70" rx="14" fill="#0f1115" stroke="#2a2f3a" stroke-width="2"/>
+  <text x="630" y="226" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">화면 파일</text>
+  <text x="630" y="250" fill="#9aa1ad" font-size="14" text-anchor="middle">빌드한 화면을 같은 주소에서 함께 내보냅니다</text>
+
+  <rect x="450" y="290" width="360" height="75" rx="14" fill="#0f1115" stroke="#2a2f3a" stroke-width="2"/>
+  <text x="630" y="322" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">HTTP API</text>
+  <text x="630" y="346" fill="#9aa1ad" font-size="14" text-anchor="middle">닉네임 만들기, 매장 배정, 가방 조회</text>
+
+  <rect x="450" y="395" width="360" height="145" rx="14" fill="#ec4899"/>
+  <text x="630" y="428" fill="#1f0a14" font-size="18" font-weight="700" text-anchor="middle">② 매장 Durable Object</text>
+  <text x="630" y="454" fill="#1f0a14" font-size="14" text-anchor="middle">매장 하나에 하나, 최대 50명</text>
+  <text x="630" y="476" fill="#1f0a14" font-size="14" text-anchor="middle">움직임과 뽑기 판을 모두에게 전달</text>
+  <text x="630" y="498" fill="#1f0a14" font-size="14" text-anchor="middle">보고된 결과가 말이 되는지 확인</text>
+  <text x="630" y="520" fill="#1f0a14" font-size="14" text-anchor="middle">아무도 없으면 잠듭니다</text>
+
+  <!-- 브라우저에서 Worker로 -->
+  <g stroke="#9aa1ad" stroke-width="2" marker-end="url(#a)" fill="none">
+    <path d="M320 240 C 380 240, 380 325, 446 325"/>
+  </g>
+  <text x="392" y="254" fill="#9aa1ad" font-size="13" text-anchor="middle">/api</text>
+  <path d="M320 362 C 380 362, 380 440, 446 440" fill="none" stroke="#ec4899" stroke-width="2" marker-end="url(#b)"/>
+  <text x="392" y="372" fill="#ec4899" font-size="13" text-anchor="middle">웹소켓</text>
+  <path d="M450 500 C 390 500, 390 490, 324 490" fill="none" stroke="#ec4899" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#b)"/>
+  <text x="385" y="524" fill="#ec4899" font-size="13" text-anchor="middle">묶음 중계</text>
+
+  <!-- 오른쪽: 데이터 -->
+  <g font-size="18" text-anchor="middle">
+    <rect x="920" y="195" width="240" height="95" rx="14" fill="#0f1115" stroke="#2a2f3a" stroke-width="2"/>
+    <text x="1040" y="229" fill="#fff" font-weight="700">D1 데이터베이스</text>
+    <text x="1040" y="253" fill="#9aa1ad" font-size="14">닉네임, 코인, 가방</text>
+    <text x="1040" y="273" fill="#9aa1ad" font-size="14">매장별 인원</text>
+
+    <rect x="920" y="330" width="240" height="95" rx="14" fill="#0f1115" stroke="#ec4899" stroke-width="2"/>
+    <text x="1040" y="364" fill="#fff" font-weight="700">Durable Object 저장소</text>
+    <text x="1040" y="388" fill="#9aa1ad" font-size="14">기계 속 인형과 상자의 자리</text>
+    <text x="1040" y="408" fill="#9aa1ad" font-size="14">판이 끝나도 그대로 남습니다</text>
+
+    <rect x="920" y="465" width="240" height="95" rx="14" fill="#0f1115" stroke="#2a2f3a" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="1040" y="499" fill="#fff" font-weight="700">공용 설정 JSON</text>
+    <text x="1040" y="523" fill="#9aa1ad" font-size="14">기계 수치, 매장 배치</text>
+    <text x="1040" y="543" fill="#9aa1ad" font-size="14">화면과 서버가 같이 읽습니다</text>
+  </g>
+  <g stroke="#9aa1ad" stroke-width="2" marker-end="url(#a)" fill="none">
+    <path d="M810 325 C 865 325, 865 240, 916 240"/>
+    <path d="M810 440 C 865 440, 865 262, 916 262"/>
+    <path d="M810 470 C 865 470, 865 378, 916 378"/>
+  </g>
+
+  <text x="600" y="630" fill="#9aa1ad" font-size="16" text-anchor="middle">Cloudflare 무료 요금제에서 운영합니다. 매장은 최대 4개이고, 모두 차면 만석으로 안내합니다.</text>
+</svg>

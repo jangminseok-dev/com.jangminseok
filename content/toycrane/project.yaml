@@ -1,0 +1,15 @@
+slug: toycrane
+order: 8
+title: toycrane
+tagline: 링크 하나로 들어와 로그인 없이 여러 사람이 한 매장을 걸어 다니며 인형뽑기를 하는 웹 3D 게임입니다.
+accent: "#ec4899"
+period: { start: "2026-10-30", end: null }
+live: true
+team: { size: 1, role: "1인 개발 (기획, 서버, 3D 화면, 물리 뽑기, 배포)" }
+stack: ["Cloudflare Workers (Python 3.14)", Durable Objects, Cloudflare D1, WebSocket, TypeScript, three.js, Rapier, Vite, Vitest, pytest, import-linter]
+languages: [Python, TypeScript]
+tags: [실시간 멀티플레이, 물리 엔진, Cloudflare Workers]
+preview: { poster: media/preview-poster.webp, video: media/preview.mp4 }
+links:
+  site: https://toycrane.toycrane.workers.dev
+  repo: https://github.com/jangminseok-dev/com.toycrane
