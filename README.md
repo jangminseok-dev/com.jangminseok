@@ -1,6 +1,6 @@
 # jangminseok.com
 
-AI 서비스 개발자 장민석의 포트폴리오 사이트 저장소입니다.
+AX 엔지니어 장민석의 포트폴리오 사이트 저장소입니다.
 
 사이트: https://jangminseok.com · 상태: 운영 중 · [![ci](https://github.com/jangminseok-dev/com.jangminseok/actions/workflows/ci.yml/badge.svg)](https://github.com/jangminseok-dev/com.jangminseok/actions/workflows/ci.yml)
 
@@ -10,7 +10,7 @@ AI 서비스 개발자 장민석의 포트폴리오 사이트 저장소입니다
 
 ## 이 사이트에서 볼 수 있는 것
 
-- **프로젝트 소개 페이지 8개.** 프로젝트마다 무엇을 만들었는지, 전체 구조, 맡은 일, 어려웠던 점을 한 페이지에 정리했습니다. 각 페이지는 `callguard.jangminseok.com`처럼 자기 주소를 가집니다.
+- **프로젝트 소개 페이지 9개.** 프로젝트마다 무엇을 만들었는지, 전체 구조, 맡은 일, 어려웠던 점을 한 페이지에 정리했습니다. 각 페이지는 `callguard.jangminseok.com`처럼 자기 주소를 가집니다.
 - **포트폴리오에 질문하는 AI 챗봇.** 화면 아래 입력창에 질문하면 AI가 프로젝트 문서를 찾아 답하고, 근거가 된 페이지 링크를 붙입니다. 포트폴리오와 무관한 질문에는 답하지 않습니다.
 - **MCP 서버.** Claude 같은 AI 앱의 커넥터에 `https://api.jangminseok.com/mcp/`를 등록하면, 그 앱에서도 같은 도구로 포트폴리오를 조회할 수 있습니다.
 
@@ -25,6 +25,7 @@ AI 서비스 개발자 장민석의 포트폴리오 사이트 저장소입니다
 | [localhost:daegu](https://localhostdaegu.jangminseok.com) | 대구 예비 창업자가 상권을 확인하고 필요 자금을 계산합니다 | 3명 |
 | [발자국](https://balzaguk.jangminseok.com) | 반려견의 특성과 공공데이터로 함께 갈 수 있는 여행 동선을 짜 줍니다 | 4명 |
 | [JB Silver Connect](https://jbconnect.jangminseok.com) | 60세 이상 고객이 AI 금융 도우미와 상담하고 창구까지 이어지는 서비스입니다 | 4명 |
+| [toycrane](https://toycrane.jangminseok.com) | 링크 하나로 들어와 여러 사람이 한 매장에서 인형뽑기를 하는 웹 3D 게임입니다 | 1인 |
 | [jangminseok.com](https://portfolio.jangminseok.com) | 이 저장소입니다 | 1인 |
 
 팀 프로젝트에서 제가 맡은 부분은 각 소개 페이지의 "맡은 일"에 나누어 적었습니다.
@@ -39,7 +40,7 @@ AI 서비스 개발자 장민석의 포트폴리오 사이트 저장소입니다
 
 ## 답변 품질 평가
 
-직접 만든 골든셋 32문항으로 챗봇을 채점합니다. 알맞은 도구를 골랐는지, 정답 문서를 상위 5개 안에 찾았는지, 답에 핵심 사실이 들어갔는지, 무관한 질문을 거절했는지 봅니다.
+직접 만든 골든셋 35문항으로 챗봇을 채점합니다. 알맞은 도구를 골랐는지, 정답 문서를 상위 5개 안에 찾았는지, 답에 핵심 사실이 들어갔는지, 무관한 질문을 거절했는지 봅니다.
 
 - 골든셋: [`minseok/apps/agent/eval/golden.yaml`](minseok/apps/agent/eval/golden.yaml)
 - 채점 결과: [`minseok/data/eval.json`](minseok/data/eval.json)

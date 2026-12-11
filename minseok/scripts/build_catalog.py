@@ -63,7 +63,8 @@ def _profile(p: dict) -> dict:
     name, links = p["name"], p["links"]
     sections = [
         ("about", "소개", _lines(f"{name}, {p['role']}", p["headline"], p["intro"],
-                               *(f"{h['keyword']}: {h['text']}" for h in p["highlights"]))),
+                               *(f"{h['keyword']}: {h['text']}" for h in p["highlights"]),
+                               *(f"그 밖에 한 일, {o['name']} ({o['period']}): {o['text']}" for o in p.get("others", ())))),
         ("skills", "기술 스택", _lines("프로젝트에서 직접 쓴 기술입니다. 괄호 안은 교육 과정에서만 배우고 프로젝트에는 쓰지 않은 기술입니다.",
                                    *map(skills, p["skills"]))),
         ("education", "교육", _lines(*(f"{e['org']}, {e['course']} ({e['period']}). 배운 내용: "
