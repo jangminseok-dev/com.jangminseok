@@ -55,3 +55,10 @@ def test_link_followed_by_korean_particle_is_kept():
     # "…#05에서"를 통째로 주소로 보면 모르는 주소가 되어 지워지고 문장에 구멍이 난다
     r = guard_answer("자세한 내용은 https://callguard.jangminseok.com#05에서 확인할 수 있습니다.", EVIDENCE, URLS, [])
     assert r.text == "자세한 내용은 https://callguard.jangminseok.com#05에서 확인할 수 있습니다." and r.removed_links == 0
+
+
+def test_link_written_in_evidence_is_kept():
+    # 도구 결과에 그대로 적힌 주소(MCP 서버 주소 등)는 지어낸 링크가 아니다 — 지우면 "주소인 를"처럼 문장이 빈다
+    evidence = "Claude 앱의 커넥터에 주소 하나(https://api.jangminseok.com/mcp/)를 등록하면 됩니다."
+    r = guard_answer("커넥터에 https://api.jangminseok.com/mcp/ 를 등록합니다. 참고: https://example.com/x", evidence, URLS, [])
+    assert "https://api.jangminseok.com/mcp/" in r.text and "example.com" not in r.text and r.removed_links == 1

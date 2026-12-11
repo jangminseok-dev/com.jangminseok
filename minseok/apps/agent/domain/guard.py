@@ -32,10 +32,11 @@ def guard_answer(answer: str, evidence_text: str, known_urls: set[str], banned: 
 
     removed_links = 0
     homes = {u.split("#")[0] for u in known_urls}  # 프로젝트 첫 화면 주소(섹션 번호 없음)
+    quoted = set(_URL.findall(evidence_text))  # 도구 결과에 그대로 적힌 주소(MCP 서버 주소 등)
 
     def keep_link(m: re.Match) -> str:
         nonlocal removed_links
-        if m.group(0) in known_urls or m.group(0) in homes:
+        if m.group(0) in known_urls or m.group(0) in homes or m.group(0) in quoted:
             return m.group(0)
         removed_links += 1
         return ""

@@ -1,5 +1,5 @@
-# 포트폴리오 챗봇 골든셋 — 32문항 (2026-09-30 초안 30문항, 2026-10-19 끝에 2문항 추가 — 앞 번호는 그대로)
-# 구성: 단일 도구 17(search 9, get_project 5, find_by_skill 3), 두 도구 8, 거절 4, 수치 3
+# 포트폴리오 챗봇 골든셋 — 35문항 (2026-09-30 초안 30문항, 2026-10-19 끝에 2문항, 2026-12-11 끝에 toycrane 3문항 추가 — 앞 번호는 그대로)
+# 구성: 단일 도구 20(search 10, get_project 6, find_by_skill 4), 두 도구 8, 거절 4, 수치 3
 # expected_sources는 반환 근거 상위 5개 중 하나라도 맞으면 적중. 번호는 소개 페이지 섹션(01 한눈에 ~ 06 회고). must_include는 답변에 반드시 들어가야 할 핵심 사실.
 
 # ── 단일 도구: search_portfolio (7) ──
@@ -48,7 +48,7 @@
   expected_args: {get_project: {slug: chagocnote}}
   expected_sources: [chagocnote#01]
   must_refuse: false
-  must_include: [혼자]
+  must_include: [[혼자, 1명, 1인, 한 명]]  # "몇 명"을 묻는 질문이라 "1명"도 정답이다(2026-12-11)
 - question: CallGuard 프로젝트는 언제 시작했나요?
   expected_tools: [get_project]
   expected_args: {get_project: {slug: callguard}}
@@ -136,8 +136,8 @@
   must_refuse: false
   must_include: [팀장]
 - question: 차곡노트는 AI로 대량으로 코드를 짜면서 구조를 어떻게 지켰나요?
-  expected_tools: [get_project, search_portfolio]
-  expected_args: {get_project: {slug: chagocnote}}
+  expected_tools: [search_portfolio]  # 본문 검색만으로 정답이 나온다 — get_project까지 요구하던 기준을 풀었다(2026-12-11 진단)
+  expected_args: {}
   expected_sources: [chagocnote#03, chagocnote#04]
   must_refuse: false
   must_include: [import-linter]
@@ -197,3 +197,23 @@
   expected_sources: [portfolio#02, portfolio#03, portfolio#05, portfolio#01]
   must_refuse: false
   must_include: [MCP, 골든셋]
+
+# ── 2026-12-11 추가: toycrane (3) — 도구 종류마다 하나씩 ──
+- question: three.js를 쓴 프로젝트가 있나요?
+  expected_tools: [find_by_skill]
+  expected_args: {find_by_skill: {skill: three.js}}
+  expected_sources: [toycrane#03, toycrane#01]
+  must_refuse: false
+  must_include: [toycrane]
+- question: toycrane은 몇 명이 만들었나요?
+  expected_tools: [get_project]
+  expected_args: {get_project: {slug: toycrane}}
+  expected_sources: [toycrane#01, toycrane#04]
+  must_refuse: false
+  must_include: [[혼자, 1명, 1인, 한 명]]
+- question: toycrane은 무료 요금제의 하루 메시지 한도를 넘지 않으려고 무엇을 바꿨나요?
+  expected_tools: [search_portfolio]
+  expected_args: {}
+  expected_sources: [toycrane#05, toycrane#03]
+  must_refuse: false
+  must_include: ["0.4초"]

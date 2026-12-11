@@ -28,7 +28,7 @@ def build_mcp(runner_factory: Callable[[], ToolRunner],
               limiter_factory: Callable[[], RateLimiter] = mcp_limiter) -> MCPServer:
     mcp = MCPServer(
         "jangminseok-portfolio",
-        instructions="장민석 포트폴리오의 프로젝트 8개(이 사이트 포함)를 조회합니다. 답할 때는 결과의 url을 근거로 인용하십시오.",
+        instructions="장민석 포트폴리오의 프로젝트 9개(이 사이트 포함)를 조회합니다. 답할 때는 결과의 url을 근거로 인용하십시오.",
     )
 
     async def _run(name: str, args: dict) -> str:
