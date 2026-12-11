@@ -38,7 +38,7 @@ export const STORIES: Story[] = [
       },
       {
         label: "기준선을 정한 이유",
-        text: "같은 조건으로 4번 돌려도 종목 질문 정확도가 0.767에서 0.833 사이를 오갔습니다. 이 폭은 회귀로 보는 허용치 3%p보다 넓습니다. 최고 기록을 기준으로 삼으면 평소 수준의 실행도 실패가 됩니다. 그래서 여러 번 돌려 나온 가장 낮은 값을 기준선으로 삼았습니다.",
+        text: "같은 조건으로 4번 실행해도 종목 질문 정확도가 0.767에서 0.833 사이를 오갔습니다. 이 폭은 회귀로 보는 허용치 3%p보다 넓습니다. 최고 기록을 기준으로 삼으면 평소 수준의 실행도 실패가 됩니다. 그래서 여러 번 실행해 나온 가장 낮은 값을 기준선으로 삼았습니다.",
       },
       {
         label: "포기한 것",
@@ -71,7 +71,7 @@ export default function WorkStyle({ projects, isProd }: { projects: Project[]; i
                 <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: p.accent }} />
                 {p.title}
               </p>
-              <h3 className="mt-2 text-xl font-bold leading-snug md:text-2xl">{s.title}</h3>
+              <h3 className="mt-2 text-xl font-semibold leading-snug md:text-2xl">{s.title}</h3>
               {/* 넓은 화면에서는 이름표를 왼쪽 칸에, 좁은 화면에서는 글 위에 둔다 */}
               <dl className="mt-6 space-y-5 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-x-5 sm:gap-y-5 sm:space-y-0">
                 {s.rows.map((r) => (
@@ -84,7 +84,7 @@ export default function WorkStyle({ projects, isProd }: { projects: Project[]; i
               <div className="mt-auto flex justify-end pt-7">
                 <a
                   href={`${projectHref(p.slug, isProd)}#05`}
-                  className="inline-flex items-center rounded-2xl border border-(--accent)/60 bg-(--accent)/20 px-5 py-3 text-base font-semibold text-white hover:bg-(--accent)/30"
+                  className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-base font-semibold text-white hover:bg-white/10"
                 >
                   {p.title} 페이지에서 자세히 보기
                 </a>

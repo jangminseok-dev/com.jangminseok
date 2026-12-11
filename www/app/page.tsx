@@ -24,7 +24,7 @@ export default function HomePage() {
           isProd={isProd}
           skillsNote="프로젝트에서 직접 쓴 기술과 교육에서 다뤄본 기술을 나눠 적었습니다. 기술을 누르면 쓴 곳이 나옵니다."
         />
-        <ProjectGrid projects={projects} isProd={isProd} />
+        <ProjectGrid projects={projects} others={profile.others ?? []} isProd={isProd} />
         <TroubleLog projects={projects} isProd={isProd} />
         <WorkStyle projects={projects} isProd={isProd} />
         <EducationList education={profile.education} />

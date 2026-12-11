@@ -9,7 +9,7 @@ export default function EducationList({ education }: { education: Profile["educa
         {education.map((e) => (
           <li key={e.org} className="glass rounded-3xl p-6">
             <p className="text-sm text-white/70">{e.period}</p>
-            <p className="mt-1 font-bold">{e.org}</p>
+            <p className="mt-1 font-semibold">{e.org}</p>
             <p className="mt-1 text-white/75">{e.course}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {e.topics.map((t) => (

@@ -21,8 +21,8 @@ export const INCIDENTS: Incident[] = [
     steps: [
       "상권 코드를 돌려주던 응답이 40건 중 40건에서 44건 중 0건이 됐습니다. 지역 적중률 지표는 1.0으로 정상처럼 보였습니다.",
       "프롬프트가 4,178토큰으로 늘어 Ollama 기본 문맥 창 4,096토큰을 넘었습니다. 넘친 앞부분의 답변 형식 지시가 잘렸습니다.",
-      "문맥 창을 8,192토큰으로 명시하고, 처리한 토큰 수가 한도에 가까워지면 경고를 남기게 했습니다.",
-      "같은 프롬프트가 잘리지 않고 정상 형식으로 돌아옵니다. 이 조건은 회귀 테스트로 고정했고, AI 서버 상태를 매일 점검하게 했습니다.",
+      "문맥 창을 8,192토큰으로 명시하고 처리한 토큰 수가 한도에 가까워지면 경고를 남기게 했습니다.",
+      "같은 프롬프트가 잘리지 않고 정상 형식으로 돌아옵니다. 이 조건은 회귀 테스트로 고정했고 AI 서버 상태를 매일 점검하게 했습니다.",
     ],
   },
   {
@@ -33,17 +33,17 @@ export const INCIDENTS: Incident[] = [
       "운영 표본 6건 중 5건에서, 말하는 도중에 뜨는 자막에 카드번호와 전화번호 앞자리가 보였습니다.",
       "마스킹 규칙은 완성된 번호만 찾습니다. 아직 말하고 있는 7~8자리 숫자는 어느 규칙에도 맞지 않았습니다.",
       "완성본 규칙을 넓히면 금액과 호수까지 가려집니다. 그래서 말하는 도중의 자막에만 세 자리 이상 숫자를 모두 가리는 규칙을 얹었습니다.",
-      "저장되는 완성본 자막은 그대로 두면서, 화면에 번호가 스치는 일을 막았습니다.",
+      "저장되는 완성본 자막은 그대로 두면서 화면에 번호가 스치는 일을 막았습니다.",
     ],
   },
   {
     slug: "portfolio",
-    title: "평가로 찾은 챗봇 결함을 고쳐, 도구 선택 정확도를 0.533에서 0.933으로 올렸습니다",
+    title: "평가로 찾은 챗봇 결함을 고쳐 도구 선택 정확도를 0.533에서 0.933으로 올렸습니다",
     figure: { value: "0.533 → 0.933", label: "도구 선택 정확도, 골든셋 30문항 첫 채점과 10월 7일 3회 평가 최저값" },
     steps: [
       "골든셋 30문항으로 처음 채점했을 때, 챗봇이 질문에 맞는 도구를 고른 비율이 0.533이었습니다.",
-      "AI가 프로젝트 이름을 짐작해 없는 값을 넣었고, 도구를 3번 부른 뒤에는 모은 근거가 있어도 답하지 않았습니다.",
-      "도구 설명에 실제 프로젝트 이름 목록을 넣고, 호출 한도에 닿으면 모은 근거로 답하게 했습니다. 잘못 세던 채점 기준도 바로잡았습니다.",
+      "AI가 프로젝트 이름을 짐작해 없는 값을 넣었고 도구를 3번 부른 뒤에는 모은 근거가 있어도 답하지 않았습니다.",
+      "도구 설명에 실제 프로젝트 이름 목록을 넣고 호출 한도에 닿으면 모은 근거로 답하게 했습니다. 잘못 세던 채점 기준도 바로잡았습니다.",
       "남은 오답까지 문항별로 고친 뒤, 10월 7일 3회 평가에서 가장 낮은 값이 0.933이었습니다.",
     ],
   },
@@ -53,7 +53,7 @@ function DetailLink({ href, label, className }: { href: string; label: string; c
   return (
     <a
       href={href}
-      className={`trouble-link inline-flex items-center rounded-2xl border border-(--accent)/60 bg-(--accent)/20 px-5 py-3 text-base font-semibold text-white hover:bg-(--accent)/30 ${className}`}
+      className={`trouble-link inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-base font-semibold text-white hover:bg-white/10 ${className}`}
     >
       {label}
     </a>
@@ -77,8 +77,7 @@ export default function TroubleLog({ projects, isProd }: { projects: Project[]; 
             // 별빛과 도시 불빛이 글자 뒤에서 오르내려 읽기 어려웠다 — 사례마다 프로젝트 카드와 같은 glass 판을 깐다(배경은 판 사이로 보인다)
             <li
               key={it.slug}
-              className="glass rounded-3xl border-t-[3px] p-6 md:p-8"
-              style={{ borderTopColor: p.accent, ["--accent" as string]: p.accent }}
+              className="glass rounded-3xl p-6 md:p-8"
             >
               <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                 <div className="max-w-3xl">
@@ -86,7 +85,7 @@ export default function TroubleLog({ projects, isProd }: { projects: Project[]; 
                     <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: p.accent }} />
                     {p.title}
                   </p>
-                  <h3 className="mt-2 text-xl font-bold leading-snug md:text-2xl">{it.title}</h3>
+                  <h3 className="mt-2 text-xl font-semibold leading-snug md:text-2xl">{it.title}</h3>
                 </div>
                 {/* 넓은 화면에서는 버튼을 숫자 아래에 둔다 — 판 오른쪽 아래에 두면 화면 아래 떠 있는 챗봇 입력창에 가려졌다 */}
                 <div className="flex shrink-0 flex-col gap-5 md:items-end md:text-right">
@@ -98,7 +97,6 @@ export default function TroubleLog({ projects, isProd }: { projects: Project[]; 
                 {it.steps.map((text, i) => (
                   <li key={STEP_LABELS[i]}>
                     <p className="flex items-center gap-2.5 text-sm font-semibold">
-                      <span className="num text-lg leading-none text-brand-soft">{i + 1}</span>
                       {STEP_LABELS[i]}
                       <span aria-hidden className="hidden h-px flex-1 bg-white/20 md:block" />
                     </p>

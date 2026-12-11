@@ -56,7 +56,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   return (
     <section id={id} className="scroll-mt-4 py-14">
       <span id={anchorOf(id)} aria-hidden className="block scroll-mt-4" />
-      <h2 className="text-2xl font-bold md:text-3xl">{title}</h2>
+      <h2 className="text-2xl font-semibold md:text-3xl">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -65,7 +65,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function FigureCard({ f }: { f: Figure }) {
   return (
     <div className="glass rounded-2xl p-5">
-      <p className="text-3xl font-bold text-accent-ink">{f.value}</p>
+      <p className="text-3xl font-semibold text-accent-ink">{f.value}</p>
       <p className="mt-2 font-semibold">{f.label}</p>
       {f.note ? <p className="mt-1 text-sm text-white/70">{f.note}</p> : null}
     </div>
@@ -82,7 +82,7 @@ function Overview({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
       </a>
       <div className="mt-6 grid grid-cols-1 items-start gap-10 md:grid-cols-2">
         <div>
-          <h1 className="flex items-center gap-3 text-4xl font-bold md:text-5xl">
+          <h1 className="flex items-center gap-3 text-4xl font-semibold md:text-5xl">
             <span className="h-3 w-3 rounded-full bg-(--accent)" />
             {project.title}
           </h1>
@@ -134,13 +134,13 @@ function Features({ slug, page }: { slug: string; page: ProjectPage }) {
     <Section id="features" title="주요 기능">
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {core.map((f) => (
-          <article key={f.title} className="glass overflow-hidden rounded-3xl">
+          <article key={f.title} className="glass overflow-hidden rounded-3xl md:last:odd:col-span-2 md:last:odd:grid md:last:odd:grid-cols-2 md:last:odd:items-center">
             {f.image ? (
               <img src={mediaUrl(slug, f.image)} alt={f.title} className="aspect-video w-full object-cover object-top" />
             ) : null}
             <div className="p-5">
               <p className="text-sm font-semibold text-accent-ink">핵심 기능</p>
-              <h3 className="mt-1 text-lg font-bold">{f.title}</h3>
+              <h3 className="mt-1 text-lg font-semibold">{f.title}</h3>
               <p className="mt-2 leading-relaxed text-white/80">{f.body}</p>
             </div>
           </article>
@@ -154,7 +154,7 @@ function Features({ slug, page }: { slug: string; page: ProjectPage }) {
                 <img src={mediaUrl(slug, f.image)} alt={f.title} className="aspect-video w-full object-cover object-top" />
               ) : null}
               <div className="p-5">
-                <h3 className="font-bold">{f.title}</h3>
+                <h3 className="font-semibold">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">{f.body}</p>
               </div>
             </li>
@@ -177,8 +177,8 @@ function Architecture({ slug, page, archSize }: { slug: string; page: ProjectPag
       </div>
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {a.points.map((p) => (
-          <div key={p.title} className="glass rounded-2xl p-5">
-            <h3 className="font-bold">{p.title}</h3>
+          <div key={p.title} className="glass rounded-2xl p-5 md:last:odd:col-span-2">
+            <h3 className="font-semibold">{p.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-white/80">{p.body}</p>
           </div>
         ))}
@@ -206,7 +206,7 @@ function Role({ page }: { page: ProjectPage }) {
       <p className="max-w-4xl leading-relaxed text-white/85">{r.summary}</p>
       <div className={`mt-6 grid grid-cols-1 gap-4 ${r.team.length ? "md:grid-cols-2" : ""}`}>
         <div className="glass rounded-2xl p-5">
-          <h3 className="font-bold text-accent-ink">제가 한 일</h3>
+          <h3 className="font-semibold text-accent-ink">제가 한 일</h3>
           <ul className="mt-3 space-y-2">
             {r.mine.map((m) => (
               <li key={m} className="flex gap-2 leading-relaxed">
@@ -218,7 +218,7 @@ function Role({ page }: { page: ProjectPage }) {
         </div>
         {r.team.length ? (
           <div className="glass rounded-2xl p-5">
-            <h3 className="font-bold text-white/70">팀원이 한 일</h3>
+            <h3 className="font-semibold text-white/70">팀원이 한 일</h3>
             <ul className="mt-3 space-y-2 text-white/75">
               {r.team.map((m) => (
                 <li key={m} className="flex gap-2 leading-relaxed">
@@ -239,7 +239,7 @@ function Role({ page }: { page: ProjectPage }) {
             .filter((b) => b.items.length)
             .map((b) => (
               <div key={b.title} className="glass rounded-2xl p-5">
-                <h3 className="font-bold">{b.title}</h3>
+                <h3 className="font-semibold">{b.title}</h3>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/80">
                   {b.items.map((m) => (
                     <li key={m}>{m}</li>
@@ -268,7 +268,7 @@ function Troubles({ page }: { page: ProjectPage }) {
           <li key={t.title} className="glass rounded-3xl p-6 md:p-8">
             {/* 메인 트러블슈팅과 같은 머리 — 결과를 말하는 제목과 대표 숫자만 훑어도 무엇을 해냈는지 보이게 */}
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
-              <h3 className="max-w-3xl text-xl font-bold leading-snug md:text-2xl">{t.title}</h3>
+              <h3 className="max-w-3xl text-xl font-semibold leading-snug md:text-2xl">{t.title}</h3>
               {t.figure ? <TroubleFigure figure={t.figure} tone="text-accent-ink" className="shrink-0 md:max-w-xs md:text-right" /> : null}
             </div>
             <dl className="mt-6 space-y-3 border-t border-white/10 pt-6">
@@ -323,7 +323,7 @@ function Retro({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
       </div>
       {page.retro.learned.length ? (
         <div className="glass mt-6 rounded-2xl p-5">
-          <h3 className="font-bold text-accent-ink">배운 점</h3>
+          <h3 className="font-semibold text-accent-ink">배운 점</h3>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-white/85">
             {page.retro.learned.map((r) => (
               <li key={r}>{r}</li>
@@ -332,7 +332,7 @@ function Retro({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
         </div>
       ) : null}
       <div className="glass mt-4 rounded-2xl p-5">
-        <h3 className="font-bold">아쉬운 점과 다음에 할 것</h3>
+        <h3 className="font-semibold">아쉬운 점과 다음에 할 것</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-white/80">
           {page.retro.regrets.map((r) => (
             <li key={r}>{r}</li>
@@ -356,12 +356,14 @@ export default function ProjectReview(props: Props) {
         <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-5 py-2 text-sm scroll-fade">
           {SECTIONS.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="block whitespace-nowrap rounded-lg px-2 py-1.5 sm:px-3 text-white/75 hover:bg-white/10 hover:text-white">
+              <a href={`#${s.id}`} className="block whitespace-nowrap rounded-lg px-2 py-3 sm:px-3 sm:py-1.5 text-white/75 hover:bg-white/10 hover:text-white">
                 {s.label}
               </a>
             </li>
           ))}
         </ul>
+        {/* 스크롤 진행 바 — 긴 페이지에서 얼마나 읽었는지 메뉴 아래 선으로 보여 준다(지원하는 브라우저만) */}
+        <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-(--accent)" />
       </nav>
       <div className="mx-auto max-w-7xl px-5">
         <Overview project={props.project} mainHref={props.mainHref} />

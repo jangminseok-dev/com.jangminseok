@@ -1,15 +1,22 @@
 import PreviewMedia from "@/components/home/PreviewMedia";
 import { mediaUrl } from "@/lib/content/media";
 import { cardPeriod } from "@/lib/period";
-import type { Project } from "@/lib/content/schema";
+import type { Profile, Project } from "@/lib/content/schema";
 import { groupProjects } from "@/lib/projectGroups";
 import { projectHref } from "@/lib/site";
 
-function ProjectCard({ p, isProd }: { p: Project; isProd: boolean }) {
+// 넓은 화면은 6칸 격자 — 한 줄에 3장(2칸씩)을 놓고, 남는 줄은 2장(3칸씩)으로 넓혀 빈칸 없이 채운다
+function spanClass(i: number, n: number) {
+  const wide = n % 3 === 1 ? i >= n - 4 : n % 3 === 2 && i >= n - 2;
+  // 2열 화면에서 홀수 장이면 마지막 한 장을 가로로 넓힌다
+  const orphan = n % 2 === 1 && i === n - 1 ? "sm:max-lg:col-span-2" : "";
+  return `${wide ? "lg:col-span-3" : "lg:col-span-2"} ${orphan}`;
+}
+
+function ProjectCard({ p, isProd, span }: { p: Project; isProd: boolean; span: string }) {
   const figure = p.page.overview.highlights[0];
   return (
-    // 마지막 줄이 덜 차면 가운데로 모은다 — 너비는 2열, 3열 격자와 같게 gap-5(1.25rem)를 빼고 나눈다
-    <li className="w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
+    <li className={span}>
       <a
         href={projectHref(p.slug, isProd)}
         className="glass group flex h-full flex-row overflow-hidden rounded-3xl sm:flex-col"
@@ -34,7 +41,7 @@ function ProjectCard({ p, isProd }: { p: Project; isProd: boolean }) {
         <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5 md:p-6">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: p.accent }} />
-            <h4 className="text-xl font-bold group-hover:text-brand-soft">{p.title}</h4>
+            <h4 className="text-xl font-semibold group-hover:text-brand-soft">{p.title}</h4>
           </div>
           <p className="mt-2 line-clamp-2 text-base leading-[1.7] text-white/85 max-sm:hidden">{p.tagline}</p>
           <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-sm font-semibold">
@@ -50,9 +57,7 @@ function ProjectCard({ p, isProd }: { p: Project; isProd: boolean }) {
             ) : (
               <span>{cardPeriod(p.period)}</span>
             )}
-            <span className="rounded-xl bg-(--accent)/15 px-2.5 py-1 font-medium text-white/85" style={{ ["--accent" as string]: p.accent }}>
-              {p.page.overview.role}
-            </span>
+            <span className="text-white/85">{p.page.overview.role}</span>
           </div>
         </div>
       </a>
@@ -60,36 +65,45 @@ function ProjectCard({ p, isProd }: { p: Project; isProd: boolean }) {
   );
 }
 
-export default function ProjectGrid({ projects, isProd }: { projects: Project[]; isProd: boolean }) {
+type ProjectGridProps = { projects: Project[]; others: NonNullable<Profile["others"]>; isProd: boolean };
+
+export default function ProjectGrid({ projects, others, isProd }: ProjectGridProps) {
   const teamCount = projects.filter((p) => p.team.size > 1).length;
-  const counts = [
-    { label: "총 프로젝트", value: projects.length },
-    { label: "개인 프로젝트", value: projects.length - teamCount },
-    { label: "팀 프로젝트", value: teamCount },
-  ];
   return (
     <section id="projects" className="mx-auto max-w-7xl px-5 py-16">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h2 className="display text-3xl md:text-4xl">프로젝트</h2>
-        <dl className="grid w-full max-w-md grid-cols-3 gap-3">
-          {counts.map((c) => (
-            <div key={c.label} className="glass rounded-2xl px-4 py-3">
-              <dd className="num text-3xl">{c.value}</dd>
-              <dt className="mt-0.5 text-sm text-white/70">{c.label}</dt>
-            </div>
-          ))}
-        </dl>
+        <p className="text-base text-white/70">
+          모두 {projects.length}개, 팀 {teamCount}개와 개인 {projects.length - teamCount}개
+        </p>
       </div>
       {groupProjects(projects).map((g) => (
         <div key={g.title} className="mt-8">
           <h3 className="text-xl font-semibold text-white/90">{g.title}</h3>
-          <ul className="mt-4 flex flex-wrap justify-center gap-5">
-            {g.items.map((p) => (
-              <ProjectCard key={p.slug} p={p} isProd={isProd} />
+          <ul className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {g.items.map((p, i) => (
+              <ProjectCard key={p.slug} p={p} isProd={isProd} span={spanClass(i, g.items.length)} />
             ))}
           </ul>
         </div>
       ))}
+      {others.length > 0 && (
+        <div className="mt-10">
+          <h3 className="text-xl font-semibold text-white/90">그 밖에 한 일</h3>
+          {/* 카드가 아니라 줄 목록 — 소개 페이지가 없다는 것이 모양에서도 보이게 */}
+          <dl className="mt-4 divide-y divide-white/10 border-y border-white/10">
+            {others.map((o) => (
+              <div key={o.name} className="grid gap-x-8 gap-y-1 py-4 md:grid-cols-[18rem_1fr]">
+                <dt>
+                  <span className="font-semibold">{o.name}</span>
+                  <span className="mt-1 block text-sm text-white/70">{o.period}</span>
+                </dt>
+                <dd className="text-base leading-[1.7] text-white/85">{o.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
     </section>
   );
 }

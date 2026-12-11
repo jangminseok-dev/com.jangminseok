@@ -42,6 +42,8 @@ export const ProfileSchema = z.strictObject({
   intro: text,
   // 첫 화면 소개 아래 핵심 키워드 줄
   highlights: z.array(z.strictObject({ keyword: text, text: text })).min(1).max(6),
+  // 소개 페이지를 따로 두지 않는 일 — 프로젝트 구역 끝에 이름과 한두 문장만 싣는다
+  others: z.array(z.strictObject({ name: text, period: text, text: text })).max(6).optional(),
   education: z.array(
     z.strictObject({
       org: text,

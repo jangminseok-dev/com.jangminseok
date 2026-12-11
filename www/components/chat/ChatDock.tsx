@@ -19,8 +19,12 @@ const EXAMPLE_POOL = [
   "RedOceanMap의 기술 스택을 알려 주세요",
   "REMAKE DAY에서 장민석의 역할은 무엇이었나요?",
   "localhost:daegu의 팀 규모와 장민석의 역할을 알려 주세요",
+  "toycrane은 무료 요금제의 하루 메시지 한도를 어떻게 지켰나요?",
 ];
 const EXAMPLE_COUNT = 3;
+const FOLLOW_UP_COUNT = 2;
+// 입력창 안내 글로 보여 줄 예시 — 휴대폰 폭에서도 잘리지 않는 짧은 질문
+const PLACEHOLDER_EXAMPLE = EXAMPLE_POOL[3];
 
 const pickExamples = () => [...EXAMPLE_POOL].sort(() => Math.random() - 0.5).slice(0, EXAMPLE_COUNT);
 
@@ -58,14 +62,23 @@ export default function ChatDock() {
 
   return (
     <>
-      {state.open ? <ChatDialog turns={state.turns} onClose={close} /> : null}
+      {state.open ? (
+        <ChatDialog
+          turns={state.turns}
+          busy={state.busy}
+          // 이어 묻기 칩 — 아직 묻지 않은 예시 질문에서 고른다
+          followUps={EXAMPLE_POOL.filter((q) => !state.turns.some((t) => t.question === q)).slice(0, FOLLOW_UP_COUNT)}
+          onAsk={(q) => void ask(q)}
+          onClose={close}
+        />
+      ) : null}
       {/* 고정 바가 페이지 끝 내용을 가리지 않도록 자리를 비워 둔다 */}
       <div aria-hidden className="h-24" />
       <div className="group fixed inset-x-0 bottom-5 z-50 mx-auto w-[min(48rem,calc(100vw-2rem))]">
         {state.turns.length === 0 ? (
           // 검색창 추천어처럼 입력창과 같은 불투명 배경의 목록 — 칩은 밤하늘 배경에 묻혀 읽기 어려웠다
           <div className="mb-2 hidden rounded-3xl border border-white/10 bg-panel p-2 backdrop-blur-xl group-focus-within:block">
-            <p className="px-3 pb-1 pt-2 text-sm text-white/70">예시 질문</p>
+            <p className="px-3 pb-1 pt-2 text-sm text-white/70">직접 만든 챗봇입니다. 이렇게 물어보십시오</p>
             <ul>
               {state.examples.map((q) => (
                 <li key={q}>
@@ -73,7 +86,7 @@ export default function ChatDock() {
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => void ask(q)}
-                    className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm text-white hover:bg-white/10"
+                    className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm text-white hover:bg-white/10"
                   >
                     <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-brand-soft" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
@@ -87,8 +100,8 @@ export default function ChatDock() {
             <p className="px-3 pb-2 pt-1 text-sm text-white/70">질문과 답변은 챗봇 개선을 위해 보관합니다. 개인정보는 입력하지 마십시오.</p>
           </div>
         ) : null}
-        {/* 밤하늘 배경에 묻히지 않도록 그라데이션 테두리와 빛 번짐을 준다. 입력 중에는 빛 번짐이 짙어진다 */}
-        <div className="rounded-full bg-linear-to-r from-brand via-brand-soft to-amber-200 p-[1.5px] shadow-[0_0_36px_rgb(225_132_75/0.45)] focus-within:shadow-[0_0_44px_rgb(225_132_75/0.7)]">
+        {/* 밤하늘 배경에 묻히지 않도록 주황 테두리 한 줄만 둔다. 입력 중에는 테두리가 짙어진다 */}
+        <div className="rounded-full border border-brand-soft/55 shadow-lg shadow-black/40 transition-colors light:shadow-black/15 focus-within:border-brand-soft">
           <form onSubmit={onSubmit} className="flex items-center gap-3 rounded-full bg-panel py-2 pl-5 pr-2 text-white backdrop-blur-xl">
             {/* 검색창이 아니라 챗봇임을 알리는 말풍선 */}
             <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-brand-soft" fill="none" stroke="currentColor" strokeWidth="2">
@@ -103,7 +116,7 @@ export default function ChatDock() {
                 const fromList = e.relatedTarget instanceof Node && !!e.currentTarget.closest(".group")?.contains(e.relatedTarget);
                 setState((s) => (s.turns.length ? { ...s, open: true } : fromList ? s : { ...s, examples: pickExamples() }));
               }}
-              placeholder="직접 만든 챗봇에게 물어보십시오"
+              placeholder={`예: ${PLACEHOLDER_EXAMPLE}`}
               aria-label="포트폴리오에 질문하기"
               className="min-w-0 flex-1 bg-transparent py-1.5 text-base outline-none placeholder:text-white/75"
             />

@@ -26,7 +26,7 @@ export default function SkillBoard({ skills, education, projects, isProd, note }
   return (
     <div id="skills" className="glass rounded-3xl p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold">기술 스택</h2>
+        <h2 className="text-xl font-semibold">기술 스택</h2>
         <p className="flex gap-3 text-sm text-white/70">
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm bg-white/80" /> 프로젝트에서 사용

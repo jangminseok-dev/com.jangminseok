@@ -63,6 +63,13 @@ html:has(.subnav) {
   scroll-padding-top: 7.5rem;
 }
 
+/* 휴대폰에서는 섹션 메뉴의 누르는 영역을 키워 한 줄이 더 높다 */
+@media (width < 40rem) {
+  html:has(.subnav) {
+    scroll-padding-top: 8.25rem;
+  }
+}
+
 body {
   background: var(--color-night);
   color: var(--color-white);
@@ -130,6 +137,26 @@ body {
   }
 }
 
+/* 스크롤 진행 바 — 페이지 스크롤에 맞춰 왼쪽에서 차오른다. 지원하지 않는 브라우저에서는 보이지 않는다 */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform: scaleX(0);
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @property --fade-l {
   syntax: "<length>";
   inherits: false;
@@ -175,10 +202,10 @@ body {
   }
 }
 
-/* 제목 — 본문과 같은 Pretendard의 가장 굵은 굵기 */
+/* 제목 — 굵기보다 크기로 구분한다 */
 .display {
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 .num {
   font-family: var(--font-num);
