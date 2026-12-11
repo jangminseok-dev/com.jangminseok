@@ -19,7 +19,7 @@
   expected_args: {}
   expected_sources: [remakeday#05]
   must_refuse: false
-  must_include: [온도]
+  must_include: [[온도, 무작위성]]  # 원고가 "무작위성을 없앴습니다(채점 온도 0)"라 둘은 같은 사실이다(2026-12-11)
 - question: 차곡노트 알림장 링크는 로그인 없이 어떻게 안전하게 공유하나요?
   expected_tools: [search_portfolio]
   expected_args: {}
