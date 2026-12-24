@@ -31,14 +31,20 @@ describe("usesSkill", () => {
 });
 
 describe("skillEvidence", () => {
-  it("프로젝트 칩은 그 기술을 쓴 프로젝트를 order 순으로, 팀 여부와 함께 준다", () => {
+  it("프로젝트 칩은 그 기술을 쓴 프로젝트를 order 순으로, 팀인지 개인인지와 함께 준다", () => {
     expect(skillEvidence({ name: "AWS", learned: false }, projects, education)).toEqual({
       kind: "projects",
       projects: [
-        { slug: "a", title: "a", accent: "#000000", team: false },
-        { slug: "b", title: "b", accent: "#000000", team: true },
+        { slug: "a", title: "a", accent: "#000000", kind: "개인" },
+        { slug: "b", title: "b", accent: "#000000", kind: "팀" },
       ],
     });
+  });
+
+  it("회사 프로젝트는 혼자 했어도 개인이 아니라 회사로 알려 준다", () => {
+    const work = { ...P("work", 0, 1, ["FastAPI"]), company: true };
+    const e = skillEvidence({ name: "FastAPI", learned: false }, [work, ...projects], education);
+    expect(e.kind === "projects" && e.projects.map((p) => [p.slug, p.kind])).toEqual([["work", "회사"], ["a", "개인"]]);
   });
 
   it("교육 칩은 그 기술을 다룬 과정을 준다", () => {

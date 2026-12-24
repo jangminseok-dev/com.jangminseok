@@ -2,6 +2,7 @@ slug: redoceanmap
 order: 0
 title: RedOceanMap
 tagline: 서울 상권 공공데이터와 주가, 뉴스를 근거로 답하는 대화형 RAG 서비스입니다.
+field: 서울 상권 분석
 accent: "#ef4444"
 period: { start: "2026-05-22", end: "2026-10-26" }  # 10/26 교육 과정 종료로 자체 서버를 내림, 지금은 중단
 team: { size: 1, role: "1인 개발 (백엔드, 프론트, 인프라, 평가)" }

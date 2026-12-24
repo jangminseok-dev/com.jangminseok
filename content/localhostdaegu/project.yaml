@@ -2,6 +2,7 @@ slug: localhostdaegu
 order: 5
 title: localhost:daegu
 tagline: 대구 예비 창업자가 계약 전에 상권을 확인하고 필요 자금을 계산해 은행 상담 자료를 만듭니다.
+field: 창업 자금
 accent: "#3b82f6"
 period: { start: "2026-09-15", end: "2026-09-29" }
 team: { size: 3, role: "팀장과 PM/아키텍트 (API 계약, 배포 구조, DB 스키마, 리뷰, 제출)" }

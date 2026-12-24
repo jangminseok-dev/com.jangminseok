@@ -2,6 +2,7 @@ slug: portfolio
 order: 2
 title: jangminseok.com
 tagline: 지금 보고 계신 사이트입니다. 도구를 골라 근거와 함께 답하는 AI 에이전트 챗봇을 붙였습니다.
+field: 채용 포트폴리오
 accent: "#8ab4ff"
 period: { start: "2026-09-29", end: null }
 live: true

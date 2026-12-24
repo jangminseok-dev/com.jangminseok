@@ -2,6 +2,7 @@ slug: toycrane
 order: 8
 title: toycrane
 tagline: 링크 하나로 들어와 로그인 없이 여러 사람이 한 매장을 걸어 다니며 인형뽑기를 하는 웹 3D 게임입니다.
+field: 웹 3D 게임
 accent: "#ec4899"
 period: { start: "2026-10-30", end: null }
 live: true

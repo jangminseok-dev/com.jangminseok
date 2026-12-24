@@ -25,6 +25,15 @@ describe("groupProjects", () => {
     expect(groups[0].items.map((x) => x.slug)).toEqual(["m", "z"]);
   });
 
+  it("회사 프로젝트는 맨 앞 묶음에만 나오고 개인 프로젝트에 섞이지 않는다", () => {
+    const groups = groupProjects([p("solo", 0, 1), { ...p("work", 9, 1), company: true }, p("team", 1, 3)]);
+    expect(groups.map((g) => [g.title, g.items.map((x) => x.slug)])).toEqual([
+      ["회사 프로젝트", ["work"]],
+      ["팀 프로젝트", ["team"]],
+      ["개인 프로젝트", ["solo"]],
+    ]);
+  });
+
   it("빈 그룹은 내보내지 않는다", () => {
     expect(groupProjects([p("solo", 0, 1)]).map((g) => g.title)).toEqual(["개인 프로젝트"]);
     expect(groupProjects([])).toEqual([]);

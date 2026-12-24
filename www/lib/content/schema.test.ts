@@ -50,6 +50,14 @@ describe("ProjectSchema", () => {
     expect(ProjectSchema.safeParse(validProjectData({ live: true })).success).toBe(true);
     expect(ProjectSchema.safeParse(validProjectData({ live: "yes" })).success).toBe(false);
   });
+
+  it("분야(field)는 필수, 회사 프로젝트 표시(company)는 선택", () => {
+    const { field: _field, ...rest } = validProjectData();
+    expect(ProjectSchema.safeParse(rest).success).toBe(false);
+    expect(ProjectSchema.safeParse(validProjectData({ field: "추리 게임" })).success).toBe(true);
+    expect(ProjectSchema.safeParse(validProjectData({ field: "추리 게임", company: true })).success).toBe(true);
+    expect(ProjectSchema.safeParse(validProjectData({ field: "추리 게임", company: "yes" })).success).toBe(false);
+  });
 });
 
 describe("ProjectPageSchema", () => {

@@ -13,6 +13,7 @@ export function validProjectData(overrides: Record<string, unknown> = {}): Recor
     tags: ["FastAPI"],
     preview: { poster: "media/poster.webp" },
     links: {},
+    field: "시험 분야",
     ...overrides,
   };
 }

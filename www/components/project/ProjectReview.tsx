@@ -91,7 +91,7 @@ function Overview({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
           <p className="mt-3 leading-relaxed text-white/75">{page.overview.why}</p>
           <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/70">
             <span>
-              {pagePeriod(period, project.live)}
+              {pagePeriod(period, project)}
             </span>
             <span>{team.size === 1 ? "개인 프로젝트" : `${team.size}인 팀`}</span>
           </p>

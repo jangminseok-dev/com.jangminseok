@@ -2,6 +2,7 @@ slug: jbconnect
 order: 7
 title: JB Silver Connect
 tagline: 말이나 글로 AI 금융 도우미와 상담하면, 상담 요약과 번호표가 창구 직원 화면까지 이어집니다.
+field: 은행 창구
 accent: "#0ea5e9"
 period: { start: "2026-06-11", end: "2026-06-13" }
 team: { size: 4, role: "아이디어는 팀과 함께, 개발은 혼자 (백엔드와 화면 3개)" }

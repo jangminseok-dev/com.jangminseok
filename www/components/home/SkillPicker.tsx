@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import type { ProjectKind } from "@/lib/projectGroups";
 
 // 기술 칩을 누르면 그 기술의 근거가 칩 줄 아래에 펼쳐진다 — 칩 모양은 서버가 그린 것을 받는다(로고 라이브러리를 브라우저로 보내지 않게)
-export type PickerProject = { slug: string; title: string; accent: string; team: boolean; href: string };
+export type PickerProject = { slug: string; title: string; accent: string; kind: ProjectKind; href: string };
 export type PickerEvidence =
   | { kind: "projects"; projects: PickerProject[] }
   | { kind: "courses"; courses: string[] }
@@ -28,7 +29,7 @@ function Evidence({ evidence }: { evidence: PickerEvidence }) {
     );
   }
   if (evidence.kind !== "projects") return null;
-  const hasTeam = evidence.projects.some((p) => p.team);
+  const hasTeam = evidence.projects.some((p) => p.kind === "팀");
   return (
     <>
       <p className="text-white/70">이 기술을 쓴 프로젝트 {evidence.projects.length}개</p>
@@ -38,7 +39,7 @@ function Evidence({ evidence }: { evidence: PickerEvidence }) {
             <a href={p.href} className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1.5 font-semibold text-white hover:bg-white/20">
               <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: p.accent }} />
               {p.title}
-              <span className="font-normal text-white/60">{p.team ? "팀" : "개인"}</span>
+              <span className="font-normal text-white/60">{p.kind}</span>
             </a>
           </li>
         ))}

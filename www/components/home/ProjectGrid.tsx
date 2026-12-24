@@ -52,10 +52,10 @@ function ProjectCard({ p, isProd, span }: { p: Project; isProd: boolean; span: s
             {p.live ? (
               <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300 light:text-emerald-700">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                {cardPeriod(p.period, true)}
+                {cardPeriod(p.period, p)}
               </span>
             ) : (
-              <span>{cardPeriod(p.period)}</span>
+              <span>{cardPeriod(p.period, p)}</span>
             )}
             <span className="text-white/85">{p.page.overview.role}</span>
           </div>

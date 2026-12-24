@@ -2,6 +2,7 @@ slug: chagocnote
 order: 3
 title: 차곡노트
 tagline: 여러 매장이 함께 쓰는 반려동물 미용 관리 앱입니다. 보호자에게는 링크로 알림장과 서류를 보냅니다.
+field: 반려동물 미용 매장
 accent: "#f59e0b"
 period: { start: "2026-09-20", end: null }
 team: { size: 1, role: "1인 개발 (설계, 백엔드, Flutter 앱, 웹, 인프라)" }
