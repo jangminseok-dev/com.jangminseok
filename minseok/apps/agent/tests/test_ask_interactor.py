@@ -139,3 +139,10 @@ def test_system_prompt_says_not_in_operation_when_describing_features():
     from agent.app.ask import SYSTEM
 
     assert "운영 전" in SYSTEM
+
+
+def test_system_prompt_limits_length_when_answer_covers_many_projects():
+    # 12/24 운영 챗봇: k3s 질문에 도구가 준 문장을 모두 옮겨 열 문장이 넘게 답했다
+    from agent.app.ask import SYSTEM
+
+    assert "프로젝트가 여러 개면" in SYSTEM
