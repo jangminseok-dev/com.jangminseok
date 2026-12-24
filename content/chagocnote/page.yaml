@@ -42,6 +42,7 @@ featureNote: 화면은 앱 화면 테스트의 비교 이미지이거나 개발 
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 사장님은 매장 앱을 쓰고 보호자는 링크로 웹 알림장과 서류를 엽니다. 두 쪽의 요청은 모두 게이트웨이를 거쳐 로그인 서버나 API 서버로 갑니다. 사진과 영상은 서버를 거치지 않고 오브젝트 스토리지로 바로 올라갑니다. 기록 검색에 쓰는 임베딩은 서버 옆의 별도 프로세스가 만듭니다.
   points:
     - title: 매장 요청은 매번 소속부터 다시 확인

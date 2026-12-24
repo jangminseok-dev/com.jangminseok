@@ -32,6 +32,7 @@ featureNote: 대회가 끝난 뒤 서버를 내려서, 지금 서비스 주소�
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 서버 코드는 새로 쓰지 않고, 팀원이 이전에 만든 서울 상권 서비스에서 옮겨 와 대구 기준으로 바꿔 만들었습니다. 화면은 Vercel에 올리고 서버와 데이터베이스는 GPU 컴퓨터 한 대에서 실행했습니다. 둘 사이는 Cloudflare Tunnel로 이어서, 서버를 따로 빌리지 않고 인터넷에 공개했습니다.
   points:
     - title: 금액은 코드가, 설명은 AI가

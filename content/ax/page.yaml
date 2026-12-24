@@ -34,6 +34,7 @@ featureNote: 재직 중인 회사의 시스템이고 지금은 운영 전입니�
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 화면과 업무 규칙, 데이터 저장을 나누는 구조입니다. 화면은 업무 서버에 요청만 하고, 휴가 일수나 승인 순서 같은 규칙은 업무 서버 한곳에서 판단하도록 옮기고 있습니다.
   points:
     - title: 업무 규칙을 한곳에 모읍니다

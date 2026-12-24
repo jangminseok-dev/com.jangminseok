@@ -39,6 +39,7 @@ featureNote: 주식 정보는 늦게 들어오는 시세를 쓰는 참고 정보
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 질문은 화면에서 서버로 들어옵니다. 서버는 질문 종류에 맞는 데이터를 모아 AI에게 문장을 쓰게 합니다. 답을 내보내기 전에 코드로 만든 규칙 가드가 숫자와 금지 표현을 한 번 더 확인합니다.
   points:
     - title: 규칙은 AI가 아니라 코드가 지킵니다

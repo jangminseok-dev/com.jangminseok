@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 430" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="430" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">뽑기 한 판이 매장에 전달되기까지</text>
+<rect x="14" y="60" width="332" height="108" rx="16" fill="none" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="82" fill="#ec4899" font-size="14" font-weight="700">브라우저 (PC, 휴대폰)</text>
+<rect x="14" y="198" width="332" height="108" rx="16" fill="none" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="220" fill="#ec4899" font-size="14" font-weight="700">Cloudflare Worker 하나 (Python)</text>
+<path d="M104 154V191" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M98 189L104 197L108 189z" fill="#9aa1ad"/>
+<path d="M256 154V191" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M252 189L256 197L262 189z" fill="#9aa1ad"/>
+<path d="M98 306V331" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M92 329L98 337L102 329z" fill="#9aa1ad"/>
+<path d="M262 306V331" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M258 329L262 337L268 329z" fill="#9aa1ad"/>
+<rect x="32.0" y="96" width="143.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="103.5" y="121" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">3D 화면</text>
+<text x="103.5" y="141" fill="#b4bac6" font-size="13" text-anchor="middle">three.js</text>
+<rect x="185.0" y="96" width="143.0" height="58" rx="12" fill="#ec4899" stroke="#ec4899" stroke-width="1.5"/>
+<text x="256.5" y="121" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">뽑기 물리 계산</text>
+<text x="256.5" y="141" fill="#0b1210" font-size="13" text-anchor="middle">Rapier</text>
+<rect x="32.0" y="234" width="143.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="103.5" y="259" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">HTTP API</text>
+<text x="103.5" y="279" fill="#b4bac6" font-size="13" text-anchor="middle">닉네임, 가방</text>
+<rect x="185.0" y="234" width="143.0" height="58" rx="12" fill="#ec4899" stroke="#ec4899" stroke-width="1.5"/>
+<text x="256.5" y="259" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">Durable Object</text>
+<text x="256.5" y="279" fill="#0b1210" font-size="13" text-anchor="middle">매장 하나에 하나</text>
+<rect x="20.0" y="338" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="97.5" y="363" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">D1</text>
+<text x="97.5" y="383" fill="#b4bac6" font-size="13" text-anchor="middle">닉네임, 코인, 가방</text>
+<rect x="185.0" y="338" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="262.5" y="363" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">매장별 저장소</text>
+<text x="262.5" y="383" fill="#b4bac6" font-size="13" text-anchor="middle">인형과 상자 자리</text>
+<text x="180.0" y="416" fill="#9aa1ad" font-size="13" text-anchor="middle">구경하는 화면은 0.5초 늦게 이어서 그립니다</text>
+</svg>

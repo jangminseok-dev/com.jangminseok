@@ -41,6 +41,7 @@ featureNote: 화면은 2026-12-10에 운영 주소에 직접 들어가 찍었습
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 화면과 서버를 Cloudflare Worker 하나로 배포합니다. 매장 하나는 Durable Object 하나가 맡아 그 안의 사람들 움직임과 뽑기 판을 서로에게 전달합니다. 닉네임, 코인, 가방은 D1 데이터베이스에 저장합니다. 뽑기의 물리 계산은 그 판을 하는 사람의 브라우저가 맡습니다.
   points:
     - title: 매장 하나에 Durable Object 하나

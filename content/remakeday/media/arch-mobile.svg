@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="660" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">플레이어의 대화가 AI에 닿기까지</text>
+<rect x="14" y="152" width="332" height="384" rx="16" fill="none" stroke="#9aa1ad" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="174" fill="#9aa1ad" font-size="14" font-weight="700">서버 (FastAPI)</text>
+<path d="M180 120V181" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 179L180 187L185 179z" fill="#9aa1ad"/>
+<path d="M180 246V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 271L180 279L185 271z" fill="#9aa1ad"/>
+<path d="M180 338V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M180 430V457" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 455L180 463L185 455z" fill="#9aa1ad"/>
+<path d="M70 536V561" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M65 559L70 567L75 559z" fill="#9aa1ad"/>
+<path d="M180 536V561" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 559L180 567L185 559z" fill="#9aa1ad"/>
+<path d="M290 568V543" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M285 545L290 537L295 545z" fill="#9aa1ad"/>
+<rect x="65.0" y="62" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">게임 화면</text>
+<text x="180.0" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">Next.js</text>
+<rect x="65.0" y="188" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="213" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">게임 엔진</text>
+<text x="180.0" y="233" fill="#b4bac6" font-size="13" text-anchor="middle">낮 대화, 밤 채점, 규칙</text>
+<rect x="65.0" y="280" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">하네스</text>
+<text x="180.0" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">형식 검사, 재생성</text>
+<rect x="65.0" y="372" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="397" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">AI 역할</text>
+<text x="180.0" y="417" fill="#b4bac6" font-size="13" text-anchor="middle">인물 대화, 계획, 채점</text>
+<rect x="32.0" y="464" width="296.0" height="58" rx="12" fill="#a855f7" stroke="#a855f7" stroke-width="1.5"/>
+<text x="180.0" y="489" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">모델 연결부</text>
+<text x="180.0" y="509" fill="#0b1210" font-size="13" text-anchor="middle">설정 두 줄로 모델 전환</text>
+<rect x="20.0" y="568" width="100.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="70.0" y="593" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">로컬 GPU</text>
+<text x="70.0" y="613" fill="#b4bac6" font-size="13" text-anchor="middle">Gemma 4</text>
+<rect x="130.0" y="568" width="100.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="593" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">외부 API</text>
+<text x="180.0" y="613" fill="#b4bac6" font-size="13" text-anchor="middle">Claude</text>
+<rect x="240.0" y="568" width="100.0" height="58" rx="12" fill="#0f1115" stroke="#a855f7" stroke-width="1.5"/>
+<text x="290.0" y="593" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">평가 러너</text>
+<text x="290.0" y="613" fill="#b4bac6" font-size="13" text-anchor="middle">같은 시험</text>
+<text x="180.0" y="646" fill="#9aa1ad" font-size="13" text-anchor="middle">보라색은 장민석 담당 영역입니다</text>
+</svg>

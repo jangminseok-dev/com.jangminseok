@@ -73,7 +73,7 @@ describe("트러블슈팅 제목과 대표 숫자", () => {
 
 describe("휴대폰용 구조 그림", () => {
   // 가로로 긴 구조 그림은 휴대폰에서 글자가 3.5~9px로 줄어 읽을 수 없다 — 세로 그림을 따로 둔다
-  it.each(["callguard"])("%s의 글자는 11px 이상이다", (slug) => {
+  it.each([...PROJECT_SLUGS])("%s의 글자는 11px 이상이다", (slug) => {
     const image = loadProjectPage(CONTENT, slug, [])?.architecture.mobileImage;
     expect(image).toBeDefined();
     const svg = fs.readFileSync(path.join(CONTENT, slug, image!), "utf8");

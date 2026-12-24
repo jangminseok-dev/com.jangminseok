@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 568" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="568" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">미용 기록이 알림장 링크가 되기까지</text>
+<rect x="14" y="244" width="332" height="200" rx="16" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="266" fill="#f59e0b" font-size="14" font-weight="700">서버 (FastAPI)</text>
+<path d="M98 120V136H180V147" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 145L180 153L185 145z" fill="#9aa1ad"/>
+<path d="M262 120V136H180V147" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 145L180 153L185 145z" fill="#9aa1ad"/>
+<path d="M180 212V237" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 235L180 243L185 235z" fill="#9aa1ad"/>
+<path d="M256 338V354H180V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M180 430V458H98V469" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M92 467L98 475L102 467z" fill="#9aa1ad"/>
+<path d="M180 430V458H262V469" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M258 467L262 475L268 467z" fill="#9aa1ad"/>
+<rect x="20.0" y="62" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="97.5" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">매장 앱</text>
+<text x="97.5" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">Flutter</text>
+<rect x="185.0" y="62" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="262.5" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">보호자 웹</text>
+<text x="262.5" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">로그인 없이 링크로</text>
+<rect x="65.0" y="154" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="179" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">게이트웨이</text>
+<text x="180.0" y="199" fill="#b4bac6" font-size="13" text-anchor="middle">Caddy, 두 서버로 나눔</text>
+<rect x="32.0" y="280" width="143.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="103.5" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">로그인 서버</text>
+<text x="103.5" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">토큰 서명</text>
+<rect x="185.0" y="280" width="143.0" height="58" rx="12" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="256.5" y="305" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">매장 소속 확인</text>
+<text x="256.5" y="325" fill="#0b1210" font-size="13" text-anchor="middle">매장 요청마다</text>
+<rect x="65.0" y="372" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="397" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">API 서버</text>
+<text x="180.0" y="417" fill="#b4bac6" font-size="13" text-anchor="middle">예약, 미용 기록, 알림장</text>
+<rect x="20.0" y="476" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="97.5" y="501" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<text x="97.5" y="521" fill="#b4bac6" font-size="13" text-anchor="middle">기록과 검색 벡터</text>
+<rect x="185.0" y="476" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="262.5" y="501" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">임베딩</text>
+<text x="262.5" y="521" fill="#b4bac6" font-size="13" text-anchor="middle">e5-small</text>
+<text x="180.0" y="554" fill="#9aa1ad" font-size="13" text-anchor="middle">사진과 영상은 앱에서 저장소로 바로 올립니다</text>
+</svg>

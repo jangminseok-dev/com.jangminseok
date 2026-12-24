@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 568" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="568" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">질문이 근거 붙은 답변이 되기까지</text>
+<rect x="14" y="152" width="332" height="292" rx="16" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="174" fill="#ef4444" font-size="14" font-weight="700">서버 (FastAPI, k3s)</text>
+<path d="M180 120V181" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 179L180 187L185 179z" fill="#9aa1ad"/>
+<path d="M180 246V262H65V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M60 271L65 279L70 271z" fill="#9aa1ad"/>
+<path d="M180 246V262H142V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M137 271L142 279L147 271z" fill="#9aa1ad"/>
+<path d="M180 246V262H218V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M213 271L218 279L223 271z" fill="#9aa1ad"/>
+<path d="M180 246V262H295V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M290 271L295 279L300 271z" fill="#9aa1ad"/>
+<path d="M65 338V354H180V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M142 338V354H180V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M218 338V354H180V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M295 338V354H180V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M180 430V469" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 467L180 475L185 467z" fill="#9aa1ad"/>
+<rect x="65.0" y="62" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">사용자 질문</text>
+<text x="180.0" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">상권, 종목, 창업 자금</text>
+<rect x="65.0" y="188" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="213" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">질문 종류 판단</text>
+<text x="180.0" y="233" fill="#b4bac6" font-size="13" text-anchor="middle">4가지로 분류</text>
+<rect x="32.0" y="280" width="66.5" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="65.2" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">상권</text>
+<text x="65.2" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">매출</text>
+<rect x="108.5" y="280" width="66.5" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="141.8" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">종목</text>
+<text x="141.8" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">시세</text>
+<rect x="185.0" y="280" width="66.5" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="218.2" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">뉴스</text>
+<text x="218.2" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">기사</text>
+<rect x="261.5" y="280" width="66.5" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="294.8" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">일반</text>
+<text x="294.8" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">Gemini</text>
+<rect x="65.0" y="372" width="230.0" height="58" rx="12" fill="#ef4444" stroke="#ef4444" stroke-width="1.5"/>
+<text x="180.0" y="397" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">규칙 가드</text>
+<text x="180.0" y="417" fill="#0b1210" font-size="13" text-anchor="middle">숫자, 금지 표현 확인</text>
+<rect x="65.0" y="476" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="501" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">답변</text>
+<text x="180.0" y="521" fill="#b4bac6" font-size="13" text-anchor="middle">숫자마다 근거 번호</text>
+<text x="180.0" y="554" fill="#9aa1ad" font-size="13" text-anchor="middle">상권과 종목 답변은 로컬 모델 Gemma 4가 작성</text>
+</svg>

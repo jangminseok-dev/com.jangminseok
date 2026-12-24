@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="660" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">대화가 갈 수 있는 코스가 되기까지</text>
+<rect x="14" y="152" width="332" height="384" rx="16" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="174" fill="#14b8a6" font-size="14" font-weight="700">서버 (FastAPI, Railway)</text>
+<path d="M180 120V181" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 179L180 187L185 179z" fill="#9aa1ad"/>
+<path d="M180 246V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 271L180 279L185 271z" fill="#9aa1ad"/>
+<path d="M180 338V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M180 430V446H104V457" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M98 455L104 463L108 455z" fill="#9aa1ad"/>
+<path d="M180 430V446H256V457" fill="none" stroke="#9aa1ad" stroke-width="1.8" stroke-dasharray="4 4"/><path d="M252 455L256 463L262 455z" fill="#9aa1ad"/>
+<path d="M104 522V550H180V561" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 559L180 567L185 559z" fill="#9aa1ad"/>
+<path d="M256 522V550H180V561" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 559L180 567L185 559z" fill="#9aa1ad"/>
+<rect x="65.0" y="62" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">보호자 화면</text>
+<text x="180.0" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">대화로 조건 말하기</text>
+<rect x="65.0" y="188" width="230.0" height="58" rx="12" fill="#14b8a6" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="180.0" y="213" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">대화 정리</text>
+<text x="180.0" y="233" fill="#0b1210" font-size="13" text-anchor="middle">코스 만들 시점은 규칙이</text>
+<rect x="65.0" y="280" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">후보 추리기</text>
+<text x="180.0" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">들어갈 수 있는 40곳</text>
+<rect x="65.0" y="372" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="397" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">Gemini</text>
+<text x="180.0" y="417" fill="#b4bac6" font-size="13" text-anchor="middle">후보 안에서 순서 선택</text>
+<rect x="32.0" y="464" width="143.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="103.5" y="489" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">명단 대조</text>
+<text x="103.5" y="509" fill="#b4bac6" font-size="13" text-anchor="middle">밖의 시설은 버림</text>
+<rect x="185.0" y="464" width="143.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="256.5" y="489" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">대체 규칙</text>
+<text x="256.5" y="509" fill="#b4bac6" font-size="13" text-anchor="middle">가까운 순서로</text>
+<rect x="65.0" y="568" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="593" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">코스</text>
+<text x="180.0" y="613" fill="#b4bac6" font-size="13" text-anchor="middle">보호자 화면에 표시</text>
+<text x="180.0" y="646" fill="#9aa1ad" font-size="13" text-anchor="middle">AI가 실패하면 대체 규칙이 순서를 정합니다</text>
+</svg>

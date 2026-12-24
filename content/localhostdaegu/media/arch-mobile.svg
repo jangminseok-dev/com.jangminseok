@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="660" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">한 문장이 은행 상담자료가 되기까지</text>
+<rect x="14" y="152" width="332" height="384" rx="16" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="174" fill="#3b82f6" font-size="14" font-weight="700">로컬 GPU 서버 (FastAPI)</text>
+<path d="M180 120V181" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 179L180 187L185 179z" fill="#9aa1ad"/>
+<path d="M180 246V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 271L180 279L185 271z" fill="#9aa1ad"/>
+<path d="M180 338V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M180 430V457" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 455L180 463L185 455z" fill="#9aa1ad"/>
+<path d="M180 522V550H98V561" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M92 559L98 567L102 559z" fill="#9aa1ad"/>
+<path d="M180 522V550H262V561" fill="none" stroke="#9aa1ad" stroke-width="1.8" stroke-dasharray="4 4"/><path d="M258 559L262 567L268 559z" fill="#9aa1ad"/>
+<rect x="65.0" y="62" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">화면 (Vercel)</text>
+<text x="180.0" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">예비 창업자의 한 문장</text>
+<rect x="65.0" y="188" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="213" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">한 문장 해석</text>
+<text x="180.0" y="233" fill="#b4bac6" font-size="13" text-anchor="middle">동네, 업종, 예산 추출</text>
+<rect x="65.0" y="280" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="305" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">상권 진단</text>
+<text x="180.0" y="325" fill="#b4bac6" font-size="13" text-anchor="middle">폐업률, 점포 수, 순위</text>
+<rect x="65.0" y="372" width="230.0" height="58" rx="12" fill="#3b82f6" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="180.0" y="397" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">자금 계산은 코드가</text>
+<text x="180.0" y="417" fill="#0b1210" font-size="13" text-anchor="middle">준비자금, 부족액</text>
+<rect x="65.0" y="464" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="489" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">상담자료 작성</text>
+<text x="180.0" y="509" fill="#b4bac6" font-size="13" text-anchor="middle">금액은 코드, 해석은 AI</text>
+<rect x="20.0" y="568" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="97.5" y="593" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">Gemini</text>
+<text x="97.5" y="613" fill="#b4bac6" font-size="13" text-anchor="middle">기본 모델</text>
+<rect x="185.0" y="568" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="262.5" y="593" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">로컬 모델</text>
+<text x="262.5" y="613" fill="#b4bac6" font-size="13" text-anchor="middle">수동 전환</text>
+<text x="180.0" y="646" fill="#9aa1ad" font-size="13" text-anchor="middle">화면과 서버는 Cloudflare Tunnel로 연결</text>
+</svg>

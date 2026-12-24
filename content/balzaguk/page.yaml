@@ -31,6 +31,7 @@ featureNote: 배포가 내려가 지금은 시연 주소가 없습니다. 기능
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 보호자가 대화로 조건을 말하면, 서버가 공공데이터에서 갈 수 있는 곳을 먼저 추립니다. AI는 그 안에서 코스의 순서만 고릅니다. 공모전 제출 때 화면은 Vercel에, 서버는 Railway에 올렸습니다.
   points:
     - title: AI는 명단 안에서만 고릅니다

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 542" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="542" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">화면과 업무 규칙을 나누는 구조</text>
+<rect x="14" y="152" width="332" height="266" rx="16" fill="none" stroke="#a3e635" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="174" fill="#a3e635" font-size="14" font-weight="700">업무 서버 (Python, FastAPI)</text>
+<path d="M98 120V145" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M92 143L98 151L102 143z" fill="#9aa1ad"/>
+<path d="M262 120V145" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M258 143L262 151L268 143z" fill="#9aa1ad"/>
+<path d="M180 418V443" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 441L180 449L185 441z" fill="#9aa1ad"/>
+<rect x="20.0" y="62" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="97.5" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">업무 화면</text>
+<text x="97.5" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">직원, 부서장, 담당자</text>
+<rect x="185.0" y="62" width="155.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="262.5" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">AI 초안</text>
+<text x="262.5" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">저장과 승인은 사람</text>
+<rect x="32.0" y="188" width="296.0" height="76" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="213" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">8개 업무 분야</text>
+<text x="180.0" y="233" fill="#b4bac6" font-size="13" text-anchor="middle">인사, 결재, 재무, 매장과 가맹</text>
+<text x="180.0" y="251" fill="#b4bac6" font-size="13" text-anchor="middle">수출, 협업, 경영, AI</text>
+<rect x="32.0" y="276" width="296.0" height="58" rx="12" fill="#a3e635" stroke="#a3e635" stroke-width="1.5"/>
+<text x="180.0" y="301" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">모듈 사이의 약속</text>
+<text x="180.0" y="321" fill="#0b1210" font-size="13" text-anchor="middle">어기면 자동 검사가 찾아냅니다</text>
+<rect x="32.0" y="346" width="296.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="371" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">업무 규칙과 자동 테스트</text>
+<text x="180.0" y="391" fill="#b4bac6" font-size="13" text-anchor="middle">휴가 일수, 승인 순서, 정산 전 확인</text>
+<rect x="65.0" y="450" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="475" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">데이터베이스</text>
+<text x="180.0" y="495" fill="#b4bac6" font-size="13" text-anchor="middle">PostgreSQL</text>
+<text x="180.0" y="528" fill="#9aa1ad" font-size="13" text-anchor="middle">업무 규칙을 업무 서버 한곳으로 옮기고 있습니다</text>
+</svg>

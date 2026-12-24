@@ -29,6 +29,7 @@ features:
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 화면은 Next.js로, 챗봇과 MCP 서버는 FastAPI 하나로 만들었습니다. 챗봇과 MCP 서버가 같은 도구 코드를 불러서 한쪽만 고쳐지는 일이 없습니다.
   points:
     - title: 한 번 만들어 두 곳에서 쓰는 도구

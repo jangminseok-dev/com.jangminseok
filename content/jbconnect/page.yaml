@@ -35,6 +35,7 @@ featureNote: 이 페이지의 화면은 외부 AI 키 없이 로컬에서 찍었
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 고객, 창구, 호출 화면 3개가 같은 서버를 씁니다. 서버 안의 다섯 기능은 모두 같은 레이어 구조로 쌓았습니다. 외부 시스템은 모두 교체할 수 있는 어댑터로 붙였습니다.
   points:
     - title: 사용자마다 화면을 따로 만들었습니다
