@@ -26,6 +26,7 @@ features:
     image: media/f-pages.webp
   - title: 기술을 누르면 쓴 프로젝트가 나오는 기술 스택
     body: 첫 화면의 기술 이름을 누르면 그 기술을 쓴 프로젝트 목록이 열리고 프로젝트 페이지로 바로 이동할 수 있습니다.
+    image: media/f-skills.webp
 
 architecture:
   image: media/arch.svg
