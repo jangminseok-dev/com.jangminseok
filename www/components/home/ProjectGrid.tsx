@@ -20,10 +20,10 @@ function ProjectCard({ p, isProd, span }: { p: Project; isProd: boolean; span: s
     <li className={span}>
       <a
         href={projectHref(p.slug, isProd)}
-        className={`glass group flex h-full flex-row overflow-hidden rounded-3xl ${p.company ? "" : "sm:flex-col"}`}
+        className={`glass group flex h-full flex-row overflow-hidden rounded-3xl ${p.company ? "sm:max-lg:flex-col" : "sm:flex-col"}`}
       >
-        {/* 휴대폰에서는 미리보기를 왼쪽에 작게 두어 카드 높이를 줄인다 — 한 줄 소개와 기술 태그는 넓은 화면에서만. 회사 카드는 가로로 넓고, 휴대폰에서 역할 대신 소개를 보여 준다 */}
-        <div className={`relative w-[36%] shrink-0 ${p.company ? "sm:w-1/2" : "sm:w-auto"}`}>
+        {/* 휴대폰에서는 미리보기를 왼쪽에 작게 두어 카드 높이를 줄인다 — 한 줄 소개와 기술 태그는 넓은 화면에서만. 회사 카드는 넓은 화면에서 가로로 놓아 그림이 카드 높이를 채우고, 휴대폰에서 역할 대신 소개를 보여 준다 */}
+        <div className={`relative w-[36%] shrink-0 ${p.company ? "sm:max-lg:w-auto lg:w-1/2 lg:[&>img]:aspect-auto lg:[&>img]:h-full" : "sm:w-auto"}`}>
           <PreviewMedia
             poster={mediaUrl(p.slug, p.preview.poster)}
             video={p.preview.video ? mediaUrl(p.slug, p.preview.video) : null}
