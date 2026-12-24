@@ -83,10 +83,13 @@ describe("휴대폰용 구조 그림", () => {
   });
 });
 
-describe("전사 AX 업무 흐름 그림", () => {
+describe("기능 카드의 그림(SVG)", () => {
   // 휴대폰(390px)에서 카드 그림의 너비는 350px — 글자가 11px보다 작아지면 읽기 어렵다
-  it.each(["f-leave", "f-approval", "f-expense"])("%s의 글자는 휴대폰에서도 11px 이상이다", (name) => {
-    const svg = fs.readFileSync(path.join(CONTENT, "ax", "media", `${name}.svg`), "utf8");
+  const images = PROJECT_SLUGS.flatMap((slug) =>
+    (loadProjectPage(CONTENT, slug, [])?.features ?? []).flatMap((f) => (f.image?.endsWith(".svg") ? [`${slug}/${f.image}`] : [])),
+  );
+  it.each(images)("%s의 글자는 휴대폰에서도 11px 이상이다", (image) => {
+    const svg = fs.readFileSync(path.join(CONTENT, image), "utf8");
     const width = Number(svg.match(/viewBox="0 0 (\d+)/)?.[1]);
     const sizes = [...svg.matchAll(/font-size="(\d+)"/g)].map((m) => Number(m[1]));
     expect(sizes.length).toBeGreaterThan(0);
