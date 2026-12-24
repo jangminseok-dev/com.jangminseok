@@ -38,6 +38,7 @@ featureNote: 기능 사진은 2026년 10월 15일 최종 발표 시연 영상의
 
 architecture:
   image: media/arch.svg
+  mobileImage: media/arch-mobile.svg
   summary: 통화 음성은 자막이 되어 백엔드로 들어옵니다. 백엔드는 개인정보를 마스킹한 뒤에야 자막을 문서 검색, 발언 점검, 저장으로 넘깁니다.
   points:
     - title: 개인정보를 마스킹한 뒤에만 다음 단계로

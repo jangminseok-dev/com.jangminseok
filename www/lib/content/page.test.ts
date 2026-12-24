@@ -39,7 +39,7 @@ describe("기능 화면", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "page-"));
     fs.mkdirSync(path.join(tmp, "callguard", "media"), { recursive: true });
     const page = parse(fs.readFileSync(path.join(CONTENT, "callguard", "page.yaml"), "utf8"));
-    fs.writeFileSync(path.join(tmp, "callguard", page.architecture.image), "");
+    for (const m of [page.architecture.image, page.architecture.mobileImage]) fs.writeFileSync(path.join(tmp, "callguard", m), "");
     for (const f of page.features.slice(1)) delete f.image; // 첫 기능만 화면을 남긴다
     fs.writeFileSync(path.join(tmp, "callguard", "page.yaml"), stringify(page));
     expect(() => loadProjectPage(tmp, "callguard", [])).toThrowError(/미디어 파일 없음/);
@@ -68,6 +68,18 @@ describe("트러블슈팅 제목과 대표 숫자", () => {
       const head = [t.title, t.figure?.value, t.figure?.label].join(" ");
       expect(numbers(head).filter((n) => !body.includes(n)), t.title).toEqual([]);
     }
+  });
+});
+
+describe("휴대폰용 구조 그림", () => {
+  // 가로로 긴 구조 그림은 휴대폰에서 글자가 3.5~9px로 줄어 읽을 수 없다 — 세로 그림을 따로 둔다
+  it.each(["callguard"])("%s의 글자는 11px 이상이다", (slug) => {
+    const image = loadProjectPage(CONTENT, slug, [])?.architecture.mobileImage;
+    expect(image).toBeDefined();
+    const svg = fs.readFileSync(path.join(CONTENT, slug, image!), "utf8");
+    const width = Number(svg.match(/viewBox="0 0 (\d+)/)?.[1]);
+    const sizes = [...svg.matchAll(/font-size="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(Math.min(...sizes) * (348 / width)).toBeGreaterThanOrEqual(11);
   });
 });
 

@@ -20,7 +20,7 @@ const SECTIONS = [
 const anchorOf = (id: string) => SECTIONS.find((s) => s.id === id)?.anchor ?? "";
 
 type ImageSize = { width: number; height: number } | null;
-type Props = { project: Project; mainHref: string; archSize: ImageSize };
+type Props = { project: Project; mainHref: string; archSize: ImageSize; archMobileSize: ImageSize };
 type Figure = ProjectPage["retro"]["metrics"][number];
 
 function projectLinks(project: Project): { href: string; label: string }[] {
@@ -168,14 +168,21 @@ function Features({ slug, page }: { slug: string; page: ProjectPage }) {
   );
 }
 
-function Architecture({ slug, page, archSize }: { slug: string; page: ProjectPage; archSize: ImageSize }) {
+type ArchitectureProps = { slug: string; page: ProjectPage; archSize: ImageSize; archMobileSize: ImageSize };
+
+function Architecture({ slug, page, archSize, archMobileSize }: ArchitectureProps) {
   const a = page.architecture;
   return (
     <Section id="architecture" title="아키텍처">
       <p className="max-w-4xl text-lg leading-relaxed text-white/85">{a.summary}</p>
       <div className="glass mt-6 overflow-hidden rounded-3xl">
         {/* width와 height로 자리를 미리 잡는다 — 늦게 뜨면 아래 섹션이 밀려 #04 같은 근거 링크가 엉뚱한 곳에 멈춘다 */}
-        <img src={mediaUrl(slug, a.image)} alt="전체 구조 도식" width={archSize?.width} height={archSize?.height} className="h-auto w-full" />
+        <picture>
+          {a.mobileImage ? (
+            <source media="(max-width: 639px)" srcSet={mediaUrl(slug, a.mobileImage)} width={archMobileSize?.width} height={archMobileSize?.height} />
+          ) : null}
+          <img src={mediaUrl(slug, a.image)} alt="전체 구조 도식" width={archSize?.width} height={archSize?.height} className="h-auto w-full" />
+        </picture>
       </div>
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {a.points.map((p) => (
@@ -372,7 +379,7 @@ export default function ProjectReview(props: Props) {
       <div className="mx-auto max-w-7xl px-5">
         <Overview project={props.project} mainHref={props.mainHref} />
         <Features slug={props.project.slug} page={props.project.page} />
-        <Architecture slug={props.project.slug} page={props.project.page} archSize={props.archSize} />
+        <Architecture slug={props.project.slug} page={props.project.page} archSize={props.archSize} archMobileSize={props.archMobileSize} />
         <Role page={props.project.page} />
         <Troubles page={props.project.page} />
         <Retro project={props.project} mainHref={props.mainHref} />

@@ -94,6 +94,7 @@ export const ProjectPageSchema = z.strictObject({
   featureNote: text.optional(),
   architecture: z.strictObject({
     image: mediaPath,
+    mobileImage: mediaPath.optional(), // 휴대폰용 세로 그림 — image는 가로로 길어 글자가 작아진다
     summary: text,
     points: z.array(z.strictObject({ title: text, body: text })).min(2).max(5),
     layers: z.array(z.strictObject({ name: text, items: z.array(text).min(1) })).min(1),

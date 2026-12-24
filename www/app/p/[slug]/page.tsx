@@ -39,12 +39,18 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const home = mainHref(isProdSite());
+  const { image, mobileImage } = project.page.architecture;
   return (
     <>
       <NightBackdrop />
       <SiteNav name={getProfile().name} github={getProfile().links.github} base={home} />
       <main style={accentStyle(project.accent)} className="text-white">
-        <ProjectReview project={project} mainHref={home} archSize={getSvgSize(slug, project.page.architecture.image)} />
+        <ProjectReview
+          project={project}
+          mainHref={home}
+          archSize={getSvgSize(slug, image)}
+          archMobileSize={mobileImage ? getSvgSize(slug, mobileImage) : null}
+        />
       </main>
     </>
   );

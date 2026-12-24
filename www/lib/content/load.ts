@@ -85,7 +85,8 @@ export function loadProjectPage(contentDir: string, slug: string, bannedTerms: r
   const file = path.join(contentDir, slug, "page.yaml");
   if (!fs.existsSync(file)) return null;
   const page = readChecked(file, ProjectPageSchema, bannedTerms);
-  const media = [page.architecture.image, ...page.features.flatMap((f) => (f.image ? [f.image] : []))];
+  const { image, mobileImage } = page.architecture;
+  const media = [image, ...(mobileImage ? [mobileImage] : []), ...page.features.flatMap((f) => (f.image ? [f.image] : []))];
   checkMedia(file, contentDir, slug, media, bannedTerms);
   return page;
 }

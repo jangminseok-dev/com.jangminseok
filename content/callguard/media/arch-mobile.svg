@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 554" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="360" height="554" fill="#181b22"/>
+<text x="20" y="38" fill="#fff" font-size="18" font-weight="700">통화가 추천 카드가 되기까지</text>
+<rect x="14" y="244" width="332" height="200" rx="16" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="28" y="266" fill="#22c55e" font-size="14" font-weight="700">백엔드 (FastAPI)</text>
+<path d="M180 120V147" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 145L180 153L185 145z" fill="#9aa1ad"/>
+<path d="M180 212V273" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 271L180 279L185 271z" fill="#9aa1ad"/>
+<path d="M180 338V354H78V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M73 363L78 371L83 363z" fill="#9aa1ad"/>
+<path d="M180 338V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 363L180 371L185 363z" fill="#9aa1ad"/>
+<path d="M180 338V354H282V365" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M277 363L282 371L287 363z" fill="#9aa1ad"/>
+<path d="M78 430V458H180V469" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 467L180 475L185 467z" fill="#9aa1ad"/>
+<path d="M180 430V469" fill="none" stroke="#9aa1ad" stroke-width="1.8"/><path d="M175 467L180 475L185 467z" fill="#9aa1ad"/>
+<rect x="65.0" y="62" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="87" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">고객 통화</text>
+<text x="180.0" y="107" fill="#b4bac6" font-size="13" text-anchor="middle">음성</text>
+<rect x="65.0" y="154" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="179" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">Google STT</text>
+<text x="180.0" y="199" fill="#b4bac6" font-size="13" text-anchor="middle">음성을 자막으로</text>
+<rect x="65.0" y="280" width="230.0" height="58" rx="12" fill="#22c55e" stroke="#22c55e" stroke-width="1.5"/>
+<text x="180.0" y="305" fill="#0b1210" font-size="16" font-weight="700" text-anchor="middle">개인정보 마스킹</text>
+<text x="180.0" y="325" fill="#0b1210" font-size="13" text-anchor="middle">가장 먼저</text>
+<rect x="32.0" y="372" width="92.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="78.0" y="397" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">문서 검색</text>
+<text x="78.0" y="417" fill="#b4bac6" font-size="13" text-anchor="middle">말이 끝나면</text>
+<rect x="134.0" y="372" width="92.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="397" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">발언 점검</text>
+<text x="180.0" y="417" fill="#b4bac6" font-size="13" text-anchor="middle">빠진 안내</text>
+<rect x="236.0" y="372" width="92.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="282.0" y="397" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">기록 저장</text>
+<text x="282.0" y="417" fill="#b4bac6" font-size="13" text-anchor="middle">PostgreSQL</text>
+<rect x="65.0" y="476" width="230.0" height="58" rx="12" fill="#0f1115" stroke="#3a414f" stroke-width="1.5"/>
+<text x="180.0" y="501" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">상담원 화면</text>
+<text x="180.0" y="521" fill="#b4bac6" font-size="13" text-anchor="middle">추천 카드, 경고, 자막</text>
+</svg>
