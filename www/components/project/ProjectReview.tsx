@@ -149,7 +149,8 @@ function Features({ slug, page }: { slug: string; page: ProjectPage }) {
         ))}
       </div>
       {rest.length ? (
-        <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+        // 4개를 3칸으로 놓으면 마지막 줄에 하나만 남는다
+        <ul className={`mt-5 grid grid-cols-1 gap-4 ${rest.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
           {rest.map((f) => (
             <li key={f.title} className="glass overflow-hidden rounded-2xl">
               {f.image ? (
