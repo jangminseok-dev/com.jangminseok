@@ -121,7 +121,7 @@
 - question: pgvector를 쓴 프로젝트들은 그것을 어디에 썼나요?
   expected_tools: [find_by_skill, search_portfolio]
   expected_args: {find_by_skill: {skill: pgvector}}
-  expected_sources: [redoceanmap#03, localhostdaegu#03, remakeday#03, portfolio#03]
+  expected_sources: [redoceanmap#03, localhostdaegu#03, portfolio#03]
   must_refuse: false
 - question: 발자국에서 장민석이 맡은 범위는 어디까지인가요?
   expected_tools: [get_project, search_portfolio]

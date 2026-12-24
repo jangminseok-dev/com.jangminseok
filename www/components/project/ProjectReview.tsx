@@ -344,7 +344,7 @@ function Retro({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
         </div>
       ) : null}
       <div className="glass mt-4 rounded-2xl p-5">
-        <h3 className="font-semibold">아쉬운 점과 다음에 할 것</h3>
+        <h3 className="font-semibold">다음에 할 것</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-white/80">
           {page.retro.regrets.map((r) => (
             <li key={r}>{r}</li>
