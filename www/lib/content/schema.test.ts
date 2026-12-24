@@ -65,10 +65,10 @@ describe("ProjectPageSchema", () => {
     expect(ProjectPageSchema.safeParse(validPageData()).success).toBe(true);
   });
 
-  it("트러블슈팅은 2~5개다", () => {
-    const one = validPageData();
-    one.troubles = (one.troubles as unknown[]).slice(0, 1);
-    expect(ProjectPageSchema.safeParse(one).success).toBe(false);
+  it("어려웠던 점은 2~6개다", () => {
+    const [trouble] = validPageData().troubles as unknown[];
+    const ok = (n: number) => ProjectPageSchema.safeParse(validPageData({ troubles: Array(n).fill(trouble) })).success;
+    expect([1, 2, 6, 7].map(ok)).toEqual([false, true, true, false]);
   });
 });
 

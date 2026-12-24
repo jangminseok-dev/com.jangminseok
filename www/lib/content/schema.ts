@@ -120,7 +120,7 @@ export const ProjectPageSchema = z.strictObject({
       }),
     )
     .min(2)
-    .max(5),
+    .max(6),
   retro: z.strictObject({ metrics: z.array(figure), learned: z.array(text).default([]), regrets: z.array(text) }),
 });
 export type ProjectPage = z.infer<typeof ProjectPageSchema>;
