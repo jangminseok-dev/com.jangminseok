@@ -4,15 +4,16 @@ import { mediaUrl } from "@/lib/content/media";
 import type { Project, ProjectPage } from "@/lib/content/schema";
 import { stackIconSlug } from "@/lib/icons";
 import { pagePeriod } from "@/lib/period";
+import { projectKind } from "@/lib/projectGroups";
 
-// 프로젝트 소개 페이지 v2 — 한눈에, 주요 기능, 아키텍처, 맡은 일, 트러블슈팅, 회고 (서버 컴포넌트)
-// anchor: 챗봇 근거 링크와 메인 트러블슈팅 버튼이 쓰는 섹션 번호 (minseok/scripts/build_catalog.py와 같은 번호)
+// 프로젝트 소개 페이지 v2 — 한눈에, 주요 기능, 아키텍처, 맡은 일, 어려웠던 점, 회고 (서버 컴포넌트)
+// anchor: 챗봇 근거 링크와 메인 어려웠던 점 링크가 쓰는 섹션 번호 (minseok/scripts/build_catalog.py와 같은 번호)
 const SECTIONS = [
   { id: "overview", anchor: "01", label: "한눈에" },
   { id: "features", anchor: "02", label: "주요 기능" },
   { id: "architecture", anchor: "03", label: "아키텍처" },
   { id: "role", anchor: "04", label: "맡은 일" },
-  { id: "troubles", anchor: "05", label: "트러블슈팅" },
+  { id: "troubles", anchor: "05", label: "어려웠던 점" },
   { id: "retro", anchor: "06", label: "회고" },
 ] as const;
 
@@ -74,6 +75,7 @@ function FigureCard({ f }: { f: Figure }) {
 
 function Overview({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
   const { slug, preview, period, team, page } = project;
+  const kind = projectKind(project);
   return (
     <section id="overview" className="scroll-mt-4 pt-10 pb-14">
       <span id="01" aria-hidden className="block scroll-mt-4" />
@@ -93,7 +95,7 @@ function Overview({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
             <span>
               {pagePeriod(period, project)}
             </span>
-            <span>{team.size === 1 ? "개인 프로젝트" : `${team.size}인 팀`}</span>
+            <span>{kind === "팀" ? `${team.size}인 팀` : `${kind} 프로젝트`}</span>
           </p>
           <div className="mt-6">
             <LinkButtons project={project} />
@@ -262,11 +264,11 @@ const TROUBLE_PARTS = [
 
 function Troubles({ page }: { page: ProjectPage }) {
   return (
-    <Section id="troubles" title="트러블슈팅">
+    <Section id="troubles" title="어려웠던 점">
       <ol className="space-y-5">
         {page.troubles.map((t) => (
           <li key={t.title} className="glass rounded-3xl p-6 md:p-8">
-            {/* 메인 트러블슈팅과 같은 머리 — 결과를 말하는 제목과 대표 숫자만 훑어도 무엇을 해냈는지 보이게 */}
+            {/* 결과를 말하는 제목과 대표 숫자만 훑어도 무엇을 해냈는지 보이게 */}
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
               <h3 className="max-w-3xl text-xl font-semibold leading-snug md:text-2xl">{t.title}</h3>
               {t.figure ? <TroubleFigure figure={t.figure} tone="text-accent-ink" className="shrink-0 md:max-w-xs md:text-right" /> : null}
@@ -315,14 +317,16 @@ function Troubles({ page }: { page: ProjectPage }) {
 function Retro({ project, mainHref }: Pick<Props, "project" | "mainHref">) {
   const { page } = project;
   return (
-    <Section id="retro" title="성과와 회고">
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {page.retro.metrics.map((f) => (
-          <FigureCard key={f.label} f={f} />
-        ))}
-      </div>
+    <Section id="retro" title={page.retro.metrics.length ? "성과와 회고" : "회고"}>
+      {page.retro.metrics.length ? (
+        <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {page.retro.metrics.map((f) => (
+            <FigureCard key={f.label} f={f} />
+          ))}
+        </div>
+      ) : null}
       {page.retro.learned.length ? (
-        <div className="glass mt-6 rounded-2xl p-5">
+        <div className="glass rounded-2xl p-5">
           <h3 className="font-semibold text-accent-ink">배운 점</h3>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-white/85">
             {page.retro.learned.map((r) => (

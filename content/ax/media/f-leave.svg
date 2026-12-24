@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="800" height="450" fill="#181b22"/>
+<rect x="267" y="64" width="267" height="386" fill="#1f242e"/>
+<text x="24" y="44" fill="#fff" font-size="32" font-weight="700">휴가 신청에서 달력까지</text>
+<text x="133" y="100" fill="#c3c9d4" font-size="27" font-weight="600" text-anchor="middle">직원</text>
+<text x="400" y="100" fill="#c3c9d4" font-size="27" font-weight="600" text-anchor="middle">부서장</text>
+<text x="667" y="100" fill="#c3c9d4" font-size="27" font-weight="600" text-anchor="middle">인사 담당</text>
+<path d="M243 143H400V190" fill="none" stroke="#a3e635" stroke-width="4"/><path d="M391 185L400 198L409 185z" fill="#a3e635"/>
+<path d="M510 225H667V272" fill="none" stroke="#a3e635" stroke-width="4"/><path d="M658 267L667 280L676 267z" fill="#a3e635"/>
+<path d="M557 307H133V354" fill="none" stroke="#a3e635" stroke-width="4"/><path d="M124 349L133 362L142 349z" fill="#a3e635"/>
+<rect x="23" y="116" width="220" height="54" rx="13" fill="#0f1115" stroke="#3a414f" stroke-width="2"/><text x="133" y="153" fill="#fff" font-size="29" font-weight="700" text-anchor="middle">휴가 신청</text>
+<rect x="290" y="198" width="220" height="54" rx="13" fill="#0f1115" stroke="#3a414f" stroke-width="2"/><text x="400" y="235" fill="#fff" font-size="29" font-weight="700" text-anchor="middle">1차 승인</text>
+<rect x="557" y="280" width="220" height="54" rx="13" fill="#0f1115" stroke="#3a414f" stroke-width="2"/><text x="667" y="317" fill="#fff" font-size="29" font-weight="700" text-anchor="middle">최종 승인</text>
+<rect x="23" y="362" width="220" height="54" rx="13" fill="#0f1115" stroke="#3a414f" stroke-width="2"/><text x="133" y="399" fill="#fff" font-size="29" font-weight="700" text-anchor="middle">달력에 표시</text>
+</svg>

@@ -1,0 +1,14 @@
+slug: ax
+order: -1
+title: 전사 AX
+tagline: 인사, 결재, 재무, 매장과 가맹, 수출, 협업, 경영, AI 업무 기능을 개발한 사내 업무 시스템입니다. 지금은 운영 전이고, 최종 목표는 직원의 일을 돕는 AI 에이전트입니다.
+field: 사내 업무 시스템
+company: true
+accent: "#a3e635"
+period: { start: "2026-12-01", end: null }
+team: { size: 1, role: "AI팀, 전사 AX 담당 (업무 조사, 설계, 개발, 테스트)" }
+stack: [Python, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, TypeScript, Next.js, React, pytest, import-linter]
+languages: [Python, TypeScript]
+tags: [업무 규칙, 모듈 구조, FastAPI]
+preview: { poster: media/preview-poster.webp }
+links: {}

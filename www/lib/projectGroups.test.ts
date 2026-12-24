@@ -48,7 +48,8 @@ describe("groupProjects", () => {
   // 이력서 공통본의 프로젝트 순서 — 원고의 order를 고치면 여기서 먼저 걸린다
   it("실제 원고의 메인 순서는 이력서와 같다", () => {
     const contentDir = path.resolve(process.cwd(), "..", "content");
-    const [team, solo] = groupProjects(loadProjects(contentDir, { slugs: PROJECT_SLUGS, bannedTerms: [] }));
+    const [work, team, solo] = groupProjects(loadProjects(contentDir, { slugs: PROJECT_SLUGS, bannedTerms: [] }));
+    expect(work.items.map((x) => x.slug)).toEqual(["ax"]);
     expect(team.items.map((x) => x.slug)).toEqual(["callguard", "remakeday", "localhostdaegu", "balzaguk", "jbconnect"]);
     expect(solo.items.map((x) => x.slug)).toEqual(["redoceanmap", "portfolio", "chagocnote", "toycrane"]);
   });

@@ -11,7 +11,8 @@ import { isProdSite } from "@/lib/site";
 
 export default function HomePage() {
   const profile = getProfile();
-  const projects = getProjects();
+  // 회사 프로젝트는 페이지가 열린 것을 확인한 뒤에 메인에 올린다
+  const projects = getProjects().filter((p) => !p.company);
   const isProd = isProdSite();
   return (
     <>

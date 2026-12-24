@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadProjectPage } from "@/lib/content/load";
@@ -67,5 +68,16 @@ describe("트러블슈팅 제목과 대표 숫자", () => {
       const head = [t.title, t.figure?.value, t.figure?.label].join(" ");
       expect(numbers(head).filter((n) => !body.includes(n)), t.title).toEqual([]);
     }
+  });
+});
+
+describe("전사 AX 업무 흐름 그림", () => {
+  // 휴대폰(390px)에서 카드 그림의 너비는 350px — 글자가 11px보다 작아지면 읽기 어렵다
+  it.each(["f-leave", "f-approval", "f-expense"])("%s의 글자는 휴대폰에서도 11px 이상이다", (name) => {
+    const svg = fs.readFileSync(path.join(CONTENT, "ax", "media", `${name}.svg`), "utf8");
+    const width = Number(svg.match(/viewBox="0 0 (\d+)/)?.[1]);
+    const sizes = [...svg.matchAll(/font-size="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(sizes.length).toBeGreaterThan(0);
+    expect(Math.min(...sizes) * (350 / width)).toBeGreaterThanOrEqual(11);
   });
 });
