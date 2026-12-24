@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadProjectPage } from "@/lib/content/load";
+import { loadProjectPage, loadProjects } from "@/lib/content/load";
 import { PROJECT_SLUGS } from "@/lib/slugs";
 
 const CONTENT = path.resolve(import.meta.dirname, "..", "..", "..", "content");
@@ -79,5 +79,14 @@ describe("전사 AX 업무 흐름 그림", () => {
     const sizes = [...svg.matchAll(/font-size="(\d+)"/g)].map((m) => Number(m[1]));
     expect(sizes.length).toBeGreaterThan(0);
     expect(Math.min(...sizes) * (350 / width)).toBeGreaterThanOrEqual(11);
+  });
+});
+
+describe("회사 프로젝트", () => {
+  // 챗봇은 칸마다 따로 찾아 읽는다 — 기능 칸만 읽어도 이미 쓰는 시스템으로 답하지 않게
+  it("운영 전이면 주요 기능 칸에도 그렇게 적는다", () => {
+    const before = loadProjects(CONTENT, { slugs: PROJECT_SLUGS, bannedTerms: [] }).filter((p) => p.company && !p.live);
+    expect(before.length).toBeGreaterThan(0);
+    for (const p of before) expect(p.page.featureNote).toContain("운영 전");
   });
 });
