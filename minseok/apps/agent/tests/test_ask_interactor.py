@@ -132,3 +132,10 @@ def test_system_prompt_keeps_status_markers_like_not_deployed():
     from agent.app.ask import SYSTEM
 
     assert "배포 전" in SYSTEM and "측정 전" in SYSTEM
+
+
+def test_system_prompt_says_not_in_operation_when_describing_features():
+    # 12/24 운영 챗봇: "휴가 기능은 어떻게 되나요?"에 운영 전이라는 말 없이 직원들이 이미 쓰는 것처럼 답했다
+    from agent.app.ask import SYSTEM
+
+    assert "운영 전" in SYSTEM
