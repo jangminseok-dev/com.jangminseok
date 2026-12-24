@@ -57,3 +57,14 @@ async def test_search_outage_is_error_result_not_exception():
 
     r = await ToolRunner(Cat(), Down()).run("search_portfolio", {"query": "검색"})
     assert not r.ok and "검색" in r.payload["error"]
+
+
+async def test_find_by_skill_uses_reach_model_and_number_check():
+    # 답변의 수치는 근거 글에 있어야 통과한다 — 도구가 돌려준 문장 속 수치가 지워지면 안 된다
+    class WithUses(Cat):
+        def find_by_skill(self, skill):
+            return [SkillMatch("callguard", "CallGuard", (REF,), ("예산 400달러 안에서 k3s를 골랐습니다.",))]
+
+    r = await ToolRunner(WithUses(), Search()).run("find_by_skill", {"skill": "k3s"})
+    assert r.payload["projects"][0]["uses"] == ("예산 400달러 안에서 k3s를 골랐습니다.",)
+    assert "400달러" in r.evidence_text

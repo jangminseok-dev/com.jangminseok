@@ -29,7 +29,7 @@ TOOLS: tuple[ToolSpec, ...] = (
     ),
     ToolSpec(
         "find_by_skill",
-        "특정 기술이나 키워드를 사용한 프로젝트와 근거 섹션을 찾습니다.",
+        "특정 기술이나 키워드를 사용한 프로젝트와 근거 섹션, 그 기술을 쓴 곳이 적힌 문장(uses)을 찾습니다.",
         {"type": "object", "properties": {"skill": {"type": "string", "description": "기술 이름 (예: Elasticsearch)"}},
          "required": ["skill"]},
     ),

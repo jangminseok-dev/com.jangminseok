@@ -6,6 +6,8 @@ from hub.app.ports.output.catalog_port import ProjectCatalogPort
 
 INTRO_SECTION = 1
 ARCHITECTURE_SECTION = 3  # 소개 페이지의 아키텍처 섹션 — 계층별 기술 스택이 여기 있다
+ROLE_SECTION = 4  # 맡은 일 — 누가 했는지가 함께 적혀 있어 먼저 보여 준다
+MAX_USES = 2
 
 
 class CatalogInteractor(ProjectCatalogPort):
@@ -36,7 +38,10 @@ class CatalogInteractor(ProjectCatalogPort):
             if not any(q in s.lower() for s in p.stack):
                 continue
             arch = tuple(self._ref(p.slug, s.number, f"{p.title} {s.title}") for s in p.sections if s.number == ARCHITECTURE_SECTION)
-            out.append(SkillMatch(p.slug, p.title, arch or (self._ref(p.slug, INTRO_SECTION, f"{p.title} 소개"),)))
+            lines = [line for s in sorted(p.sections, key=lambda s: s.number != ROLE_SECTION)
+                     for line in s.text.split("\n") if q in line.lower()]
+            out.append(SkillMatch(p.slug, p.title, arch or (self._ref(p.slug, INTRO_SECTION, f"{p.title} 소개"),),
+                                  tuple(lines[:MAX_USES])))
         return out
 
     def slugs(self) -> list[str]:

@@ -55,5 +55,6 @@ class ToolRunner:
             matches = self._catalog.find_by_skill(str(args.get("skill", "")))
             payload = {"projects": [asdict(m) for m in matches]}
             refs = [e for m in matches for e in m.evidence]
-            return ToolResult(True, payload, " ".join(r.title for r in refs), refs)
+            evidence = " ".join([*(r.title for r in refs), *(u for m in matches for u in m.uses)])
+            return ToolResult(True, payload, evidence, refs)
         return ToolResult(False, {"error": f"없는 도구입니다: {name}"}, "", [])

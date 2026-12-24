@@ -97,3 +97,25 @@ def test_profile_links_are_known_urls_so_guard_keeps_them():
         site="https://jangminseok.com",
     )
     assert CatalogInteractor(data).all_section_urls() == {"https://jangminseok.com#contact", "https://github.com/jangminseok-dev"}
+
+
+def test_find_by_skill_returns_where_each_project_used_it():
+    # 이름만 돌려주면 이어지는 검색이 한 프로젝트로 채워졌을 때 나머지 프로젝트가 답에서 빠진다(2026-12-24 k3s 문항)
+    data = CatalogData.from_dict(
+        {"projects": [{"slug": "callguard", "order": 1, "title": "CallGuard", "tagline": "t",
+                       "period": {"start": "2026-08-20", "end": None}, "team": {"size": 4, "role": "r"},
+                       "stack": ["k3s + AWS"], "languages": [], "metrics": [],
+                       "sections": [{"number": 2, "title": "주요 기능", "label": "l", "text": "실시간 자막"},
+                                    {"number": 3, "title": "아키텍처", "label": "l", "text": "데이터: PostgreSQL\n배포: K3s, AWS"},
+                                    {"number": 4, "title": "맡은 일", "label": "l",
+                                     "text": "백엔드를 맡았습니다.\nEKS 대신 k3s를 골랐습니다. 구축은 팀원이 맡았습니다."},
+                                    {"number": 5, "title": "어려웠던 점", "label": "l", "text": "k3s 설정을 고쳤습니다."}]}]},
+        site="https://jangminseok.com",
+    )
+    # 맡은 일을 먼저, 프로젝트마다 두 줄까지
+    assert CatalogInteractor(data).find_by_skill("k3s")[0].uses == (
+        "EKS 대신 k3s를 골랐습니다. 구축은 팀원이 맡았습니다.", "배포: K3s, AWS")
+
+
+def test_find_by_skill_without_mention_has_no_uses():
+    assert CatalogInteractor(DATA).find_by_skill("pgvector")[0].uses == ()

@@ -34,6 +34,7 @@ class SkillMatch:
     slug: str
     title: str
     evidence: tuple[SectionRef, ...]
+    uses: tuple[str, ...] = ()  # 그 기술을 어떻게 썼는지 적힌 원고 문장
 
 
 @dataclass(frozen=True)
