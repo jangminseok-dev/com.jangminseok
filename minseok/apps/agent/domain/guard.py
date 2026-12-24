@@ -11,6 +11,7 @@ _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # 모든 링크를 검사한다 — 문장 끝 마침표·쉼표와 뒤에 붙은 한글 조사("#05에서")는 링크에 넣지 않는다
 _URL = re.compile(r"https?://[^\s<>()\[\]가-힣]*[^\s<>()\[\]가-힣.,!?]")
 _SENT = re.compile(r"(?<=[.!?。])\s+|\n+")
+_WORD = re.compile(r"[가-힣A-Za-z]{2}")
 
 
 @dataclass(frozen=True)
@@ -24,6 +25,11 @@ class GuardResult:
 def _numbers(s: str) -> set[str]:
     # 앞자리 0은 떼어 비교한다 — 근거의 "2026-08-20"과 답변의 "8월 20일"이 같은 수치
     return {re.sub(r"^0+(?=\d)", "", n.replace(",", "")) for n in _NUM.findall(s)}
+
+
+def has_words(text: str) -> bool:
+    """주소를 빼고도 낱말이 남는가. 숫자나 기호뿐이면 답이 아니다."""
+    return bool(_WORD.search(_URL.sub("", text)))
 
 
 def guard_answer(answer: str, evidence_text: str, known_urls: set[str], banned: list[str]) -> GuardResult:

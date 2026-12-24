@@ -4,9 +4,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-from agent.app.ports import FinalAnswer, Message, ToolLlmPort
+from agent.app.ports import FinalAnswer, LlmUnavailable, Message, ToolLlmPort
 from agent.app.tool_runner import ToolRunner
-from agent.domain.guard import NO_NUMBER_NOTE, guard_answer
+from agent.domain.guard import NO_NUMBER_NOTE, GuardResult, guard_answer, has_words
 from agent.domain.tools import TOOLS, with_project_slugs
 from hub.app.dtos import SectionRef
 from hub.app.ports.output.catalog_port import ProjectCatalogPort
@@ -14,6 +14,7 @@ from hub.app.ports.output.catalog_port import ProjectCatalogPort
 REFUSAL = "포트폴리오에 없는 내용이라 답할 수 없습니다."
 MAX_SOURCES = 6  # 답변 아래 근거 칩 — 너무 많으면 읽히지 않는다
 LIMIT_NOTE = "도구 호출 한도에 도달했습니다. 도구를 더 부르지 말고 지금까지의 도구 결과만으로 답하십시오."
+NO_WORDS_NOTE = "방금 답에는 문장이 없었습니다. 도구를 더 부르지 말고 지금까지의 도구 결과로 질문에 문장으로 답하십시오."
 SYSTEM = (
     "당신은 장민석의 포트폴리오 안내자입니다. 반드시 도구로 확인한 내용만 답하십시오. 모든 문장은 '~했습니다', '~입니다'처럼 합쇼체로 끝내고, 도구 결과가 '~했다', '~한다'로 적혀 있어도 그대로 옮기지 말고 합쇼체로 바꾸십시오. "
     "3~5문장으로, 첫 문장에는 질문이 묻는 사실을 바로 답하고, 이어서 왜 그렇게 했는지(버린 대안과 그 선택으로 포기한 것 포함)를 적으십시오. 도구 결과에 답할 내용이 적으면 더 짧게 답하고, 문장 수를 채우려고 도구 결과에 없는 설명이나 의도를 덧붙이지 마십시오. 답할 프로젝트가 여러 개면 프로젝트마다 한두 문장으로 줄여 전체가 5문장을 넘지 않게 하십시오(프로젝트가 6개 이상이면 프로젝트마다 한 문장). 도구 결과의 문장을 모두 옮기지 말고 질문에 답하는 데 필요한 것만 고르십시오. 수치는 질문과 직접 관련된 것만 적고, 관계없는 수치를 늘어놓지 마십시오. "
@@ -57,6 +58,13 @@ class AskInteractor:
     def _project_titles(self) -> dict[str, str]:
         return {slug: facts.title for slug in self._catalog.slugs() if (facts := self._catalog.get_project(slug))}
 
+    def _guarded(self, turn, evidence: list[str]) -> GuardResult | None:
+        """검증을 마친 답. 숫자나 기호만 있는 답이면 None."""
+        if not isinstance(turn, FinalAnswer) or not has_words(turn.text):
+            return None
+        guarded = guard_answer(turn.text, "\n".join(evidence), self._catalog.all_section_urls(), self._banned)
+        return guarded if has_words(guarded.text) else None
+
     async def ask(self, question: str) -> AskResult:
         history = [Message("user", f"{SYSTEM}\n\n질문: {question}")]
         traces: list[ToolTrace] = []
@@ -85,6 +93,11 @@ class AskInteractor:
         if not evidence:
             return AskResult(REFUSAL, [], traces, True)
         sources = sources[:MAX_SOURCES]
-        guarded = guard_answer(turn.text, "\n".join(evidence), self._catalog.all_section_urls(), self._banned)
+        guarded = self._guarded(turn, evidence)
+        if guarded is None:
+            turn = await self._llm.next_turn([*history, Message("user", NO_WORDS_NOTE)], ())
+            guarded = self._guarded(turn, evidence)
+        if guarded is None:
+            raise LlmUnavailable("문장이 없는 답을 두 번 받음")
         # 모든 문장이 수치 검증에서 빠지면 답하지 못한 것이다
         return AskResult(guarded.text, sources, traces, guarded.blocked or guarded.text == NO_NUMBER_NOTE)

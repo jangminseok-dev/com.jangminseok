@@ -146,3 +146,18 @@ def test_system_prompt_limits_length_when_answer_covers_many_projects():
     from agent.app.ask import SYSTEM
 
     assert "프로젝트가 여러 개면" in SYSTEM
+
+
+async def test_answer_without_words_is_asked_again_once():
+    # 12/24 모델이 "5"와 주소만 돌려준 일 — 방문자에게 그대로 보이면 안 된다
+    llm = Scripted([ToolCall("get_project", {"slug": "callguard"}), FinalAnswer("4 https://callguard.jangminseok.com#05"),
+                    FinalAnswer("팀은 4명입니다.")])
+    r = await make(llm).ask("CallGuard 팀 규모는?")
+    assert r.answer == "팀은 4명입니다." and not r.refused
+    assert llm.tools_seen[-1] == ()
+
+
+async def test_answer_without_words_twice_is_unavailable():
+    llm = Scripted([ToolCall("get_project", {"slug": "callguard"}), FinalAnswer("4"), FinalAnswer("")])
+    with pytest.raises(LlmUnavailable):
+        await make(llm).ask("CallGuard 팀 규모는?")
