@@ -4,7 +4,7 @@ const SECTIONS = [
   { id: "about", label: "소개" },
   { id: "skills", label: "기술" },
   { id: "projects", label: "프로젝트" },
-  { id: "troubleshooting", label: "트러블슈팅" },
+  { id: "troubleshooting", label: "어려웠던 점" },
   { id: "approach", label: "학습과 평가" },
   { id: "education", label: "교육" },
   { id: "contact", label: "연락처" },

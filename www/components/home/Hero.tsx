@@ -18,12 +18,12 @@ export default function Hero({ profile, projects, isProd, skillsNote }: HeroProp
           {/* 줄 길이를 고르게 — 데스크톱에서 마지막 줄에 '개발자'만 남지 않게 */}
           <h1 className="display mt-3 text-4xl leading-[1.15] text-balance md:text-5xl">{profile.headline}</h1>
           <p className="mt-5 text-lg leading-relaxed text-white/85">{profile.intro}</p>
-          {/* 첫 화면에 사건 한 줄 — 아래 트러블슈팅의 첫 사례로 바로 간다(문장은 TroubleLog 첫 제목과 같은 사실) */}
+          {/* 첫 화면에 지금 하는 일 한 줄 — 아래 회사 프로젝트로 바로 간다 */}
           <a
-            href="#troubleshooting"
+            href="#company"
             className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-brand-soft underline-offset-4 hover:underline"
           >
-            지표는 정상인데 답이 모두 틀리던 장애를 찾은 기록
+            재직 중인 회사에서 맡고 있는 전사 AX
             <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M12 5v14m-6-6 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

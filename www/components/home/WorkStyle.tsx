@@ -65,7 +65,7 @@ export default function WorkStyle({ projects, isProd }: { projects: Project[]; i
           const p = bySlug.get(s.slug);
           if (!p) return null;
           return (
-            // 트러블슈팅과 같은 glass 판 — 배경 사진 위에서도 글이 읽히게
+            // 어려웠던 점과 같은 glass 판 — 배경 사진 위에서도 글이 읽히게
             <article key={s.slug} className="glass flex flex-col rounded-3xl p-6 md:p-8" style={{ ["--accent" as string]: p.accent }}>
               <p className="flex items-center gap-2 text-sm font-semibold text-white/80">
                 <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: p.accent }} />
