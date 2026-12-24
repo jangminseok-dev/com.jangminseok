@@ -13,21 +13,22 @@ overview:
 features:
   - title: 되풀이되는 하루 속 인물과 대화
     body: 오늘이 지나면 세계가 멸망합니다. 플레이어는 다섯 번의 하루 안에 그 이유를 알아내야 합니다. AI가 인물별 성격과 기억에 맞춰 대답하고 플레이어는 대화로 단서를 모읍니다.
-    image: media/03-1.webp
+    image: media/f-talk.webp
   - title: 밤마다 추리를 적어 내고 점수 받기
     body: 하루가 끝나면 모은 단서로 추리를 적어 냅니다. AI 채점관이 그 추리를 숨겨진 진실과 한 문장씩 맞춰 보고 점수를 매깁니다.
     core: true
-    image: media/03-2.webp
+    image: media/f-score.webp
   - title: AI에게 묻고 근거와 함께 답 받기
     body: 플레이어는 AI에게 궁금한 점을 물을 수 있습니다. AI는 플레이어가 모은 기록 안에서만 답하고 답의 근거가 된 기록을 함께 보여 줍니다.
-    image: media/06-1.webp
+    image: media/f-ask.webp
   - title: AI의 제안을 받거나 거절하기
     body: AI는 다음 날 세계에 적용할 규칙을 제안합니다. 플레이어는 제안을 받을 수도, 거절할 수도, 직접 규칙을 쓸 수도 있습니다. 대가가 따르는 제안도 섞여 있어 사람이 AI 제안을 어떻게 받아들이는지가 이 선택에 그대로 남습니다.
     core: true
-    image: media/06-2.webp
+    image: media/f-offer.webp
   - title: 연구자용 판 기록 화면
     body: 연구자는 판마다 무슨 일이 있었는지 한 화면에서 확인합니다. 시간순 사건, 적용된 규칙, 채점 근거가 표로 나옵니다. 제가 만든 화면입니다.
-featureNote: 게임과 별도로 연구 사이트를 운영합니다. 데이터를 모으기 전에 실험 계획을 먼저 공개했고 사람이 플레이한 판을 집계한 결과와 한계도 함께 올렸습니다.
+    image: media/f-inspector.webp
+featureNote: 대화, 질문, 점수, 기록 화면은 실제로 플레이한 판의 내용을 넣어 다시 찍었습니다. 게임과 별도로 연구 사이트를 운영합니다. 데이터를 모으기 전에 실험 계획을 먼저 공개했고 사람이 플레이한 판을 집계한 결과와 한계도 함께 올렸습니다.
 
 architecture:
   image: media/arch.svg
