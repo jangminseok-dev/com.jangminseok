@@ -29,6 +29,8 @@ export const ProjectSchema = z.strictObject({
   }),
   // 지금 실제로 운영 중인 서비스 — 메인 카드 날짜 자리에 "YYYY-MM부터 운영 중"을 붙인다(카탈로그에는 넣지 않는다)
   live: z.boolean().optional(),
+  // 서버를 내려 links.site에서 화면만 열리는 서비스 — 버튼을 "서비스 보기" 대신 "화면만 보기"로 쓴다(카탈로그에는 넣지 않는다)
+  screenOnly: z.boolean().optional(),
   // 어떤 분야의 일인지 — 메인 카드 제목 위에 보인다
   field: text.max(12),
   // 재직 중인 회사에서 맡은 일 — 팀, 개인과 따로 묶고 기간을 "재직 중, 운영 전"으로 쓴다

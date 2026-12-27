@@ -97,6 +97,15 @@ describe("기능 카드의 그림(SVG)", () => {
   });
 });
 
+describe("서버를 내린 서비스", () => {
+  it("화면만 열린다고 쓴 프로젝트는 버튼에도 그렇게 적는다", () => {
+    const projects = loadProjects(CONTENT, { slugs: PROJECT_SLUGS, bannedTerms: [] });
+    const said = projects.filter((p) => JSON.stringify(p.page).includes("화면만 열립니다"));
+    expect(said.length).toBeGreaterThan(0);
+    expect(projects.filter((p) => p.screenOnly).map((p) => p.slug)).toEqual(said.map((p) => p.slug));
+  });
+});
+
 describe("회사 프로젝트", () => {
   // 챗봇은 칸마다 따로 찾아 읽는다 — 기능 칸만 읽어도 이미 쓰는 시스템으로 답하지 않게
   it("운영 전이면 주요 기능 칸에도 그렇게 적는다", () => {

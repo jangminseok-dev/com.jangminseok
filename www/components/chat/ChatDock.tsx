@@ -20,15 +20,27 @@ const EXAMPLE_POOL = [
   "REMAKE DAY에서 장민석의 역할은 무엇이었나요?",
   "localhost:daegu의 팀 규모와 장민석의 역할을 알려 주세요",
   "toycrane은 무료 요금제의 하루 메시지 한도를 어떻게 지켰나요?",
+  "전사 AX는 어떤 시스템인가요?",
 ];
 const EXAMPLE_COUNT = 3;
 const FOLLOW_UP_COUNT = 2;
-// 입력창 안내 글로 보여 줄 예시 — 휴대폰 폭에서도 잘리지 않는 짧은 질문
-const PLACEHOLDER_EXAMPLE = EXAMPLE_POOL[3];
+// 입력창 안내 글로 보여 줄 예시 — 프로젝트 페이지에서는 그 프로젝트 질문을 보인다(모두 EXAMPLE_POOL이나 골든셋에 있는 질문)
+const DEFAULT_PLACEHOLDER = "전사 AX는 어떤 시스템인가요?";
+const PLACEHOLDERS: Record<string, string> = {
+  callguard: "CallGuard에서 개인정보는 어떻게 보호했나요?",
+  redoceanmap: "RedOceanMap의 기술 스택을 알려 주세요",
+  localhostdaegu: "localhost:daegu의 팀 규모와 장민석의 역할을 알려 주세요",
+  remakeday: "REMAKE DAY에서 장민석의 역할은 무엇이었나요?",
+  chagocnote: "차곡노트는 몇 명이 만들었나요?",
+  balzaguk: "발자국에서 경유지는 어떻게 골랐나요?",
+  jbconnect: "JB Silver Connect는 LLM 호출이 실패하면 어떻게 하나요?",
+  portfolio: "k3s를 써 본 프로젝트는 어디인가요?",
+  toycrane: "toycrane은 몇 명이 만들었나요?",
+};
 
 const pickExamples = () => [...EXAMPLE_POOL].sort(() => Math.random() - 0.5).slice(0, EXAMPLE_COUNT);
 
-export default function ChatDock() {
+export default function ChatDock({ slug = "" }: { slug?: string }) {
   const [state, setState] = useState<{ turns: Turn[]; busy: boolean; open: boolean; examples: string[] }>({
     turns: [],
     busy: false,
@@ -116,9 +128,9 @@ export default function ChatDock() {
                 const fromList = e.relatedTarget instanceof Node && !!e.currentTarget.closest(".group")?.contains(e.relatedTarget);
                 setState((s) => (s.turns.length ? { ...s, open: true } : fromList ? s : { ...s, examples: pickExamples() }));
               }}
-              placeholder={`예: ${PLACEHOLDER_EXAMPLE}`}
+              placeholder={`예: ${PLACEHOLDERS[slug] ?? DEFAULT_PLACEHOLDER}`}
               aria-label="포트폴리오에 질문하기"
-              className="min-w-0 flex-1 bg-transparent py-1.5 text-base outline-none placeholder:text-white/75"
+              className="min-w-0 flex-1 text-ellipsis bg-transparent py-1.5 text-base outline-none placeholder:text-white/75"
             />
             <button
               type="submit"

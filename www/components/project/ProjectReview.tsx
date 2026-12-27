@@ -27,7 +27,7 @@ function projectLinks(project: Project): { href: string; label: string }[] {
   const { links, preview, slug } = project;
   return [
     { href: preview.demo ? mediaUrl(slug, preview.demo) : undefined, label: "시연 영상" },
-    { href: links.site, label: "서비스 보기" },
+    { href: links.site, label: project.screenOnly ? "화면만 보기" : "서비스 보기" },
     { href: links.repo, label: "GitHub" },
     { href: links.blog, label: "개발 블로그" },
   ].filter((b): b is { href: string; label: string } => Boolean(b.href));

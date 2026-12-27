@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed } from "next/font/google";
 import localFont from "next/font/local";
-import ChatDock from "@/components/chat/ChatDock";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import "./globals.css";
 
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans">
         {children}
-        <ChatDock />
         <SiteAnalytics />
       </body>
     </html>

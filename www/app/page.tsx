@@ -1,3 +1,4 @@
+import ChatDock from "@/components/chat/ChatDock";
 import EducationList from "@/components/home/EducationList";
 import HardCases from "@/components/home/HardCases";
 import Hero from "@/components/home/Hero";
@@ -30,6 +31,7 @@ export default function HomePage() {
         <EducationList education={profile.education} />
       </main>
       <SiteFooter profile={profile} />
+      <ChatDock />
     </>
   );
 }

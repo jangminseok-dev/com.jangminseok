@@ -41,7 +41,7 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
           ))}
         </ul>
       </div>
-      <p className="mt-8 text-center text-sm text-white/70">© 2026 {profile.name}</p>
+      <p className="mt-8 text-center text-sm text-white/70">© {profile.name}</p>
     </footer>
   );
 }

@@ -10,6 +10,7 @@ stack: [FastAPI, SQLAlchemy 2 + Alembic, PostgreSQL + pgvector, Gemini, Ollama G
 languages: [Python, TypeScript]
 tags: [pgvector, API 계약, Cloudflare Tunnel]
 preview: { poster: media/preview-poster.webp, video: media/preview.mp4 }
+screenOnly: true  # 서버를 내려 서비스 주소에서는 화면만 열린다
 links:
   site: https://053.localhostdaegu.cloud
   repo: https://github.com/localhostdaegu/cloud.localhostdaegu

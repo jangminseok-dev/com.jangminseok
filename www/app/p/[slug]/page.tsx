@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ChatDock from "@/components/chat/ChatDock";
 import NightBackdrop from "@/components/home/NightBackdrop";
 import SiteNav from "@/components/home/SiteNav";
 import ProjectReview from "@/components/project/ProjectReview";
@@ -52,6 +53,7 @@ export default async function ProjectPage({ params }: Params) {
           archMobileSize={mobileImage ? getSvgSize(slug, mobileImage) : null}
         />
       </main>
+      <ChatDock slug={slug} />
     </>
   );
 }

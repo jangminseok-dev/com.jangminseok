@@ -10,6 +10,7 @@ stack: [Python 3.13, FastAPI, PostgreSQL, Elasticsearch 9 + nori, KoE5 임베딩
 languages: [Python, TypeScript, Dart]
 tags: [Elasticsearch, RAG, 개인정보 마스킹]
 preview: { poster: media/preview-poster.webp, video: media/preview.mp4 }
+screenOnly: true  # 서버를 내려 서비스 주소에서는 화면만 열린다
 links:
   site: https://solidbob.cloud
   blog: https://docs.solidbob.cloud
