@@ -12,20 +12,8 @@
  },
  "model": "gemini-3.5-flash-lite",
  "keyword_backend": "trgm",
- "n": 35,
+ "n": 37,
  "runs": [
-  {
-   "run_at": "2026-10-27T01:26:34+00:00",
-   "metrics": {
-    "tool_selection": 0.906,
-    "arg_accuracy": 0.893,
-    "hit_at_5": 1.0,
-    "number_check": 1.0,
-    "refusal": 1.0,
-    "content": 0.864,
-    "register": 1.0
-   }
-  },
   {
    "run_at": "2026-12-11T02:42:58+00:00",
    "metrics": {
@@ -49,15 +37,27 @@
     "content": 0.92,
     "register": 1.0
    }
+  },
+  {
+   "run_at": "2026-12-27T15:11:20+00:00",
+   "metrics": {
+    "tool_selection": 0.919,
+    "arg_accuracy": 0.939,
+    "hit_at_5": 1.0,
+    "number_check": 1.0,
+    "refusal": 1.0,
+    "content": 0.963,
+    "register": 1.0
+   }
   }
  ],
  "metrics": {
-  "tool_selection": 0.906,
-  "arg_accuracy": 0.893,
+  "tool_selection": 0.919,
+  "arg_accuracy": 0.935,
   "hit_at_5": 1.0,
   "number_check": 1.0,
   "refusal": 1.0,
-  "content": 0.864,
+  "content": 0.92,
   "register": 1.0
  }
 }
