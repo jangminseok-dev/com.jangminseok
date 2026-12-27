@@ -1,5 +1,5 @@
-# 포트폴리오 챗봇 골든셋 — 35문항 (2026-09-30 초안 30문항, 2026-10-19 끝에 2문항, 2026-12-11 끝에 toycrane 3문항 추가 — 앞 번호는 그대로)
-# 구성: 단일 도구 20(search 10, get_project 6, find_by_skill 4), 두 도구 8, 거절 4, 수치 3
+# 포트폴리오 챗봇 골든셋 — 37문항 (2026-09-30 초안 30문항, 2026-10-19 끝에 2문항, 2026-12-11 끝에 toycrane 3문항, 2026-12-27 끝에 전사 AX 2문항 추가 — 앞 번호는 그대로)
+# 구성: 단일 도구 22(search 11, get_project 7, find_by_skill 4), 두 도구 8, 거절 4, 수치 3
 # expected_sources는 반환 근거 상위 5개 중 하나라도 맞으면 적중. 번호는 소개 페이지 섹션(01 한눈에 ~ 06 회고). must_include는 답변에 반드시 들어가야 할 핵심 사실.
 
 # ── 단일 도구: search_portfolio (7) ──
@@ -217,3 +217,17 @@
   expected_sources: [toycrane#05, toycrane#03]
   must_refuse: false
   must_include: ["0.4초"]
+
+# ── 2026-12-27 추가: 전사 AX (2) — 둘째는 사이트 챗봇 입력창의 첫 예시 질문 ──
+- question: 전사 AX에서 어려웠던 점은 무엇이었나요?
+  expected_tools: [search_portfolio]
+  expected_args: {}
+  expected_sources: [ax#05]
+  must_refuse: false
+  must_include: [부서]
+- question: 전사 AX는 어떤 시스템인가요?
+  expected_tools: [get_project]
+  expected_args: {get_project: {slug: ax}}
+  expected_sources: [ax#01]
+  must_refuse: false
+  must_include: [운영 전]
