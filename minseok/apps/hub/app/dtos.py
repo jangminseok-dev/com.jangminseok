@@ -27,6 +27,7 @@ class ProjectFacts:
     metrics: tuple[tuple[str, str], ...]
     sections: tuple[SectionRef, ...]
     url: str
+    regrets: tuple[str, ...] = ()  # 회고의 아쉬운 점과 다음에 할 것
 
 
 @dataclass(frozen=True)

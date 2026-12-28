@@ -65,6 +65,11 @@ def test_metrics_include_first_screen_numbers_and_retro_numbers(tmp_path):
         {"label": "DB 테이블", "value": "19개 → 29개", "note": "10개를 추가"}, {"label": "정확도", "value": "0.97"}]
 
 
+def test_regrets_are_listed_for_project_lookup(tmp_path):
+    _project(tmp_path, "demo")
+    assert build(tmp_path)["projects"][0]["regrets"] == ["아쉬운 점"]
+
+
 def test_metric_note_is_kept_so_chatbot_sees_conditions(tmp_path):
     _project(tmp_path, "demo")
     page = tmp_path / "demo" / "page.yaml"

@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from agent.app.tool_runner import ToolRunner
 from hub.app.dtos import Chunk, ProjectFacts, SkillMatch, SectionRef
 from hub.app.ports.output.catalog_port import ProjectCatalogPort
@@ -68,3 +70,13 @@ async def test_find_by_skill_uses_reach_model_and_number_check():
     r = await ToolRunner(WithUses(), Search()).run("find_by_skill", {"skill": "k3s"})
     assert r.payload["projects"][0]["uses"] == ("예산 400달러 안에서 k3s를 골랐습니다.",)
     assert "400달러" in r.evidence_text
+
+
+async def test_get_project_regrets_reach_model_and_number_check():
+    class WithRegrets(Cat):
+        def get_project(self, slug):
+            return replace(super().get_project(slug), regrets=("창구 화면이 최대 5초 늦게 바뀝니다.",))
+
+    r = await ToolRunner(WithRegrets(), Search()).run("get_project", {"slug": "callguard"})
+    assert r.payload["regrets"] == ("창구 화면이 최대 5초 늦게 바뀝니다.",)
+    assert "5초" in r.evidence_text  # 회고 문장 속 수치가 수치 검증에서 지워지지 않게

@@ -201,3 +201,11 @@ def test_system_prompt_checks_project_numbers_before_saying_not_found():
     from agent.app.ask import SYSTEM
 
     assert "get_project로 그 프로젝트의 수치를 확인" in SYSTEM
+
+
+def test_system_prompt_answers_weakness_from_project_regrets():
+    from agent.app.ask import SYSTEM
+
+    assert "get_project의 regrets" in SYSTEM
+    # 12/28 발자국: "다음에는 자동 테스트로도 확인하겠습니다"를 "확인하지 못한 점"으로 바꿔 말했다
+    assert "다음에 할 일로 적으십시오" in SYSTEM

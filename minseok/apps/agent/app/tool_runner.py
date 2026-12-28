@@ -49,7 +49,7 @@ class ToolRunner:
                 return ToolResult(False, {"error": f"없는 slug입니다. 가능한 값: {', '.join(self._catalog.slugs())}"}, "", [])
             payload = asdict(facts)
             evidence = " ".join([facts.period, f"{facts.team_size}명", facts.role, *facts.stack,
-                                 *(f"{k} {v}" for k, v in facts.metrics)])
+                                 *(f"{k} {v}" for k, v in facts.metrics), *facts.regrets])
             return ToolResult(True, payload, evidence, list(facts.sections))
         if name == "find_by_skill":
             matches = self._catalog.find_by_skill(str(args.get("skill", "")))

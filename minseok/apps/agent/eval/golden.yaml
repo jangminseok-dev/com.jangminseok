@@ -96,7 +96,7 @@
 
 # ── 두 도구 (8) — 약점, 기여 구분, 개선 서사 포함 ──
 - question: JB Silver Connect의 약점은 무엇이고, 다시 만든다면 무엇을 바꾸나요?
-  expected_tools: [get_project, search_portfolio]
+  expected_tools: [get_project]  # 회고의 아쉬운 점도 get_project가 돌려줘 이것만으로 정답이 나온다 — search까지 요구하던 기준을 풀었다(2026-12-28)
   expected_args: {get_project: {slug: jbconnect}}
   expected_sources: [jbconnect#05, jbconnect#06]
   must_refuse: false

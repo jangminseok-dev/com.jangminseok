@@ -22,6 +22,7 @@ class Project:
     languages: tuple[str, ...]
     metrics: tuple[tuple[str, str], ...]
     sections: tuple[Section, ...]
+    regrets: tuple[str, ...] = ()  # 회고의 아쉬운 점과 다음에 할 것
 
 
 @dataclass(frozen=True)
@@ -44,6 +45,7 @@ class CatalogData:
                     metrics=tuple((m["label"], f"{m['value']} ({m['note']})" if m.get("note") else m["value"])
                                   for m in p["metrics"]),
                     sections=tuple(Section(s["number"], s["title"], s["text"]) for s in p["sections"]),
+                    regrets=tuple(p.get("regrets", [])),
                 )
             )
         profile = d.get("profile") or {}

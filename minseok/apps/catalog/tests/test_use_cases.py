@@ -119,3 +119,13 @@ def test_find_by_skill_returns_where_each_project_used_it():
 
 def test_find_by_skill_without_mention_has_no_uses():
     assert CatalogInteractor(DATA).find_by_skill("pgvector")[0].uses == ()
+
+
+def test_get_project_returns_regrets():
+    # 12/28 평가: "약점과 다시 만든다면 바꿀 점"을 검색하면 회고가 8위로 밀려 SSE로 바꾸겠다는 답이 빠졌다
+    data = CatalogData.from_dict({"projects": [{
+        "slug": "jbconnect", "order": 1, "title": "JB Silver Connect", "tagline": "t",
+        "period": {"start": "2026-07-01", "end": None}, "team": {"size": 5, "role": "r"}, "stack": [], "metrics": [],
+        "regrets": ["다시 만든다면 SSE로 바꾸겠습니다."], "sections": []}]}, site="https://jangminseok.com")
+    facts = CatalogInteractor(data).get_project("jbconnect")
+    assert facts is not None and facts.regrets == ("다시 만든다면 SSE로 바꾸겠습니다.",)

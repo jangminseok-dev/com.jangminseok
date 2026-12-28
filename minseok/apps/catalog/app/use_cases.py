@@ -25,7 +25,7 @@ class CatalogInteractor(ProjectCatalogPort):
             slug=p.slug, title=p.title, tagline=p.tagline, period=p.period, team_size=p.team_size, role=p.role,
             stack=p.stack, languages=p.languages, metrics=p.metrics,
             sections=tuple(self._ref(p.slug, s.number, f"{p.title} {s.title}") for s in p.sections),
-            url=self._data.section_url(p.slug, INTRO_SECTION).split("#")[0],
+            url=self._data.section_url(p.slug, INTRO_SECTION).split("#")[0], regrets=p.regrets,
         )
 
     def find_by_skill(self, skill: str) -> list[SkillMatch]:

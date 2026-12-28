@@ -23,7 +23,7 @@ TOOLS: tuple[ToolSpec, ...] = (
     ),
     ToolSpec(
         "get_project",
-        "프로젝트 하나의 기간, 팀 규모, 역할, 스택, 수치, 섹션 목록을 정확히 조회합니다.",
+        "프로젝트 하나의 기간, 팀 규모, 역할, 스택, 수치, 아쉬운 점과 바꿀 점(regrets), 섹션 목록을 정확히 조회합니다.",
         {"type": "object", "properties": {"slug": {"type": "string", "description": "프로젝트 slug"}},
          "required": ["slug"]},
     ),
