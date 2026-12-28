@@ -58,3 +58,9 @@ def guard_answer(answer: str, evidence_text: str, known_urls: set[str], banned: 
             kept.append(sent.strip())
     out = " ".join(kept).strip() or NO_NUMBER_NOTE
     return GuardResult(out, removed, removed_links, False)
+
+
+def missing_names(text: str, names: list[str]) -> list[str]:
+    """답에 나오지 않은 이름. 주소에 든 이름은 세지 않는다."""
+    body = _URL.sub("", text)
+    return [n for n in names if n not in body]

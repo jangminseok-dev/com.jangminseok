@@ -52,7 +52,17 @@ def test_build_makes_one_entry_per_page_section_and_trouble(tmp_path):
     trouble = p["sections"][6]
     assert trouble["title"] == "둘째 문제" and "원인2" in trouble["text"] and "결과2" in trouble["text"]
     assert "FastAPI" in p["sections"][2]["text"]  # 아키텍처 계층의 기술 이름 — 기술별 찾기가 쓴다
-    assert p["metrics"] == [{"label": "정확도", "value": "0.97"}]
+
+
+def test_metrics_include_first_screen_numbers_and_retro_numbers(tmp_path):
+    # 첫 화면 숫자가 빠지면 "DB 테이블을 몇 개로 늘렸나요?"에 프로젝트를 조회하고도 확인하지 못했다고 답한다(2026-12-28)
+    _project(tmp_path, "demo")
+    page = tmp_path / "demo" / "page.yaml"
+    data = yaml.safe_load(page.read_text(encoding="utf-8"))
+    data["overview"]["highlights"] = [{"value": "19개 → 29개", "label": "DB 테이블", "note": "10개를 추가"}]
+    page.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    assert build(tmp_path)["projects"][0]["metrics"] == [
+        {"label": "DB 테이블", "value": "19개 → 29개", "note": "10개를 추가"}, {"label": "정확도", "value": "0.97"}]
 
 
 def test_metric_note_is_kept_so_chatbot_sees_conditions(tmp_path):
@@ -61,8 +71,7 @@ def test_metric_note_is_kept_so_chatbot_sees_conditions(tmp_path):
     data = yaml.safe_load(page.read_text(encoding="utf-8"))
     data["retro"]["metrics"] = [{"value": "0.461달러", "label": "한 판 비용", "note": "전체 환산 약 0.9~1.2달러"}]
     page.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
-    assert build(tmp_path)["projects"][0]["metrics"] == [
-        {"label": "한 판 비용", "value": "0.461달러", "note": "전체 환산 약 0.9~1.2달러"}]
+    assert {"label": "한 판 비용", "value": "0.461달러", "note": "전체 환산 약 0.9~1.2달러"} in build(tmp_path)["projects"][0]["metrics"]
 
 
 def test_check_mode_detects_stale_file(tmp_path):

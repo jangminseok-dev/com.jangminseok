@@ -1,5 +1,5 @@
 # test_guard.py
-from agent.domain.guard import BLOCKED_ANSWER, NO_NUMBER_NOTE, guard_answer
+from agent.domain.guard import BLOCKED_ANSWER, NO_NUMBER_NOTE, guard_answer, missing_names
 
 EVIDENCE = "Recall@5 0.971, 누락 0건, 144문항"
 URLS = {"https://callguard.jangminseok.com#05"}
@@ -62,3 +62,9 @@ def test_link_written_in_evidence_is_kept():
     evidence = "Claude 앱의 커넥터에 주소 하나(https://api.jangminseok.com/mcp/)를 등록하면 됩니다."
     r = guard_answer("커넥터에 https://api.jangminseok.com/mcp/ 를 등록합니다. 참고: https://example.com/x", evidence, URLS, [])
     assert "https://api.jangminseok.com/mcp/" in r.text and "example.com" not in r.text and r.removed_links == 1
+
+
+def test_missing_names_does_not_count_name_inside_link():
+    # 근거 주소에는 늘 jangminseok.com이 들어 있다 — 주소만 있고 이름이 없으면 빠진 것이다
+    text = "CallGuard에서 썼습니다. https://portfolio.jangminseok.com#03"
+    assert missing_names(text, ["CallGuard", "jangminseok.com"]) == ["jangminseok.com"]

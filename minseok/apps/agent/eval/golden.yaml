@@ -178,8 +178,8 @@
   must_refuse: false
   must_include: ["0.9"]
 - question: localhost:daegu는 DB 테이블을 몇 개에서 몇 개로 늘렸나요?
-  expected_tools: [search_portfolio]
-  expected_args: {}
+  expected_tools: [get_project]  # 첫 화면 숫자도 get_project가 돌려주게 바꿔, 다른 수치 문항과 기준을 맞췄다(2026-12-28)
+  expected_args: {get_project: {slug: localhostdaegu}}
   expected_sources: [localhostdaegu#05, localhostdaegu#03]
   must_refuse: false
   must_include: ["29"]

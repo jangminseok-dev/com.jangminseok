@@ -4,6 +4,7 @@ from agent.app.ask import REFUSAL, AskInteractor
 from agent.app.ports import FinalAnswer, LlmUnavailable, ToolCall, ToolLlmPort
 from agent.app.tool_runner import ToolRunner
 from agent.tests.test_tool_runner import REF, Cat, Search  # 같은 스텁 재사용
+from hub.app.dtos import SkillMatch
 
 import pytest
 
@@ -98,7 +99,7 @@ async def test_sources_are_unique_by_url_and_capped():
             return {f"https://callguard.jangminseok.com#{n:02d}" for n in (1, 2, 3)}
 
     cat = ManyRefs()
-    llm = Scripted([ToolCall("find_by_skill", {"skill": "x"}), FinalAnswer("답입니다.")])
+    llm = Scripted([ToolCall("find_by_skill", {"skill": "x"}), FinalAnswer("CallGuard입니다.")])
     r = await AskInteractor(llm, ToolRunner(cat, Search()), cat, banned=[]).ask("?")
     urls = [s.url for s in r.sources]
     assert len(urls) == len(set(urls)) and len(urls) <= MAX_SOURCES
@@ -161,3 +162,42 @@ async def test_answer_without_words_twice_is_unavailable():
     llm = Scripted([ToolCall("get_project", {"slug": "callguard"}), FinalAnswer("4"), FinalAnswer("")])
     with pytest.raises(LlmUnavailable):
         await make(llm).ask("CallGuard 팀 규모는?")
+
+
+class TwoProjects(Cat):
+    def find_by_skill(self, skill):
+        return [SkillMatch("redoceanmap", "RedOceanMap", (REF,)), SkillMatch("callguard", "CallGuard", (REF,))]
+
+
+def ask_two(llm, question):
+    cat = TwoProjects()
+    return AskInteractor(llm, ToolRunner(cat, Search()), cat, banned=[]).ask(question)
+
+
+async def test_answer_missing_a_found_project_is_asked_again_once():
+    # 12/28 평가: k3s를 쓴 프로젝트 2개를 찾고도 하나만 검색해 답하면 나머지 이름을 빠뜨렸다
+    llm = Scripted([ToolCall("find_by_skill", {"skill": "k3s"}), FinalAnswer("RedOceanMap에서 썼습니다."),
+                    FinalAnswer("RedOceanMap과 CallGuard에서 썼습니다.")])
+    r = await ask_two(llm, "k3s를 써 본 프로젝트는?")
+    assert r.answer == "RedOceanMap과 CallGuard에서 썼습니다."
+    assert "CallGuard" in llm.seen[-1][-1].content and llm.tools_seen[-1] == ()  # 빠진 이름을 알려 주고, 도구 없이 다시 쓴다
+
+
+async def test_question_about_one_project_may_leave_out_other_projects():
+    llm = Scripted([ToolCall("find_by_skill", {"skill": "k3s"}), FinalAnswer("RedOceanMap에서 썼습니다.")])
+    r = await ask_two(llm, "RedOceanMap에서 k3s를 왜 썼나요?")
+    assert r.answer == "RedOceanMap에서 썼습니다."
+
+
+async def test_first_answer_is_kept_when_asking_again_fails():
+    # 다시 묻다가 LLM 장애가 나도 이미 받은 답은 보여 준다
+    llm = Scripted([ToolCall("find_by_skill", {"skill": "k3s"}), FinalAnswer("RedOceanMap에서 썼습니다."), LlmUnavailable("503")])
+    r = await ask_two(llm, "k3s를 써 본 프로젝트는?")
+    assert r.answer == "RedOceanMap에서 썼습니다."
+
+
+def test_system_prompt_checks_project_numbers_before_saying_not_found():
+    # 12/28 평가: 검색 5개에 "19개 → 29개"가 안 들어오자 테이블 수를 확인하지 못했다고 답했다
+    from agent.app.ask import SYSTEM
+
+    assert "get_project로 그 프로젝트의 수치를 확인" in SYSTEM

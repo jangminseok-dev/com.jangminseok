@@ -116,7 +116,9 @@ def build(content_dir: Path) -> dict:
                 "slug": p["slug"], "order": p["order"], "title": p["title"], "tagline": p["tagline"],
                 "period": p["period"], "team": p["team"], "stack": p["stack"],
                 "languages": p.get("languages", []),
-                "metrics": [{k: m[k] for k in ("label", "value", "note") if k in m} for m in page["retro"]["metrics"]],
+                # 첫 화면 숫자와 회고 숫자를 모두 넣는다 — get_project만 부른 답도 첫 화면 숫자를 알아야 한다
+                "metrics": [{k: m[k] for k in ("label", "value", "note") if k in m}
+                            for m in [*page["overview"]["highlights"], *page["retro"]["metrics"]]],
                 "sections": [{**sec, "label": sec["title"]} for sec in _sections(page)],
                 "notes": _notes(f.parent / "notes.md", RETRO, banned),
             }
