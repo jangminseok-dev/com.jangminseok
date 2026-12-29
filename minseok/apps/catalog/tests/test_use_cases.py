@@ -129,3 +129,16 @@ def test_get_project_returns_regrets():
         "regrets": ["다시 만든다면 SSE로 바꾸겠습니다."], "sections": []}]}, site="https://jangminseok.com")
     facts = CatalogInteractor(data).get_project("jbconnect")
     assert facts is not None and facts.regrets == ("다시 만든다면 SSE로 바꾸겠습니다.",)
+
+
+def _period(start, end):
+    data = CatalogData.from_dict({"projects": [{
+        "slug": "callguard", "order": 1, "title": "CallGuard", "tagline": "t", "period": {"start": start, "end": end},
+        "team": {"size": 4, "role": "r"}, "stack": [], "metrics": [], "sections": []}]}, site="https://jangminseok.com")
+    return CatalogInteractor(data).get_project("callguard").period
+
+
+def test_period_is_written_in_korean_date():
+    # 12/29 평가: "2026-08-20"을 받은 모델이 한글 날짜로 바꿔 쓰다 "20년에 시작했습니다"라고 답했다
+    assert _period("2026-08-20", "2026-10-27") == "2026년 8월 20일 ~ 2026년 10월 27일"
+    assert _period("2026-08-20", None) == "2026년 8월 20일 ~ 진행 중"
