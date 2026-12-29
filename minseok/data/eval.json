@@ -15,18 +15,6 @@
  "n": 37,
  "runs": [
   {
-   "run_at": "2026-12-27T15:25:16+00:00",
-   "metrics": {
-    "tool_selection": 0.919,
-    "arg_accuracy": 0.939,
-    "hit_at_5": 1.0,
-    "number_check": 1.0,
-    "refusal": 1.0,
-    "content": 0.852,
-    "register": 1.0
-   }
-  },
-  {
    "run_at": "2026-12-28T12:53:10+00:00",
    "metrics": {
     "tool_selection": 0.919,
@@ -49,6 +37,18 @@
     "content": 0.963,
     "register": 1.0
    }
+  },
+  {
+   "run_at": "2026-12-29T08:22:00+00:00",
+   "metrics": {
+    "tool_selection": 0.919,
+    "arg_accuracy": 0.939,
+    "hit_at_5": 1.0,
+    "number_check": 1.0,
+    "refusal": 1.0,
+    "content": 0.963,
+    "register": 1.0
+   }
   }
  ],
  "metrics": {
@@ -57,7 +57,7 @@
   "hit_at_5": 1.0,
   "number_check": 1.0,
   "refusal": 1.0,
-  "content": 0.852,
+  "content": 0.926,
   "register": 1.0
  }
 }
