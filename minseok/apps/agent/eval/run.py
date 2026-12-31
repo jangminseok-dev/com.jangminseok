@@ -89,7 +89,7 @@ async def main() -> None:
         return
     data = _load()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    runs = (data.get("runs") or []) + [{"run_at": now, "metrics": await full_run(cases)}]
+    runs = (data.get("runs") or []) + [{"run_at": now, "metrics": await full_run(cases, show_answers=True)}]
     runs = runs[-KEEP_RUNS:]
     data.update({"model": GEMINI_MODEL, "n": len(cases), "runs": runs,
                  "metrics": {k: min(r["metrics"][k] for r in runs if k in r["metrics"]) for k in runs[-1]["metrics"]}})

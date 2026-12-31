@@ -15,22 +15,10 @@
  "n": 37,
  "runs": [
   {
-   "run_at": "2026-12-28T12:53:10+00:00",
+   "run_at": "2026-12-29T08:39:37+00:00",
    "metrics": {
-    "tool_selection": 0.919,
-    "arg_accuracy": 0.939,
-    "hit_at_5": 1.0,
-    "number_check": 1.0,
-    "refusal": 1.0,
-    "content": 0.926,
-    "register": 1.0
-   }
-  },
-  {
-   "run_at": "2026-12-28T13:11:48+00:00",
-   "metrics": {
-    "tool_selection": 0.892,
-    "arg_accuracy": 0.909,
+    "tool_selection": 0.946,
+    "arg_accuracy": 0.97,
     "hit_at_5": 1.0,
     "number_check": 1.0,
     "refusal": 1.0,
@@ -39,7 +27,19 @@
    }
   },
   {
-   "run_at": "2026-12-29T08:22:00+00:00",
+   "run_at": "2026-12-29T08:55:18+00:00",
+   "metrics": {
+    "tool_selection": 0.946,
+    "arg_accuracy": 0.97,
+    "hit_at_5": 1.0,
+    "number_check": 1.0,
+    "refusal": 1.0,
+    "content": 1.0,
+    "register": 1.0
+   }
+  },
+  {
+   "run_at": "2026-12-31T09:02:18+00:00",
    "metrics": {
     "tool_selection": 0.919,
     "arg_accuracy": 0.939,
@@ -52,12 +52,12 @@
   }
  ],
  "metrics": {
-  "tool_selection": 0.892,
-  "arg_accuracy": 0.909,
+  "tool_selection": 0.919,
+  "arg_accuracy": 0.939,
   "hit_at_5": 1.0,
   "number_check": 1.0,
   "refusal": 1.0,
-  "content": 0.926,
+  "content": 0.963,
   "register": 1.0
  }
 }
